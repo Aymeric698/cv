@@ -1,0 +1,919 @@
+/* ==========================================================================
+   CV_SLAM — Feuille de style principale
+   --------------------------------------------------------------------------
+   Sommaire
+     1. Jetons de design (variables CSS)
+     2. Réinitialisation et base
+     3. Utilitaires (lien d'évitement, focus)
+     4. En-tête « portillon » (feux de départ)
+     5. Mise en page (colonne latérale + contenu)
+     6. Sommaire (navigation)
+     7. Sections du CV (profil, formation, expérience…)
+     8. Composants (compétences, langues, centres d'intérêt)
+     9. Pied de page
+    10. Points de rupture (tablette, mobile)
+    11. Impression / export PDF
+    12. Préférences système (mouvement réduit, contraste)
+   ========================================================================== */
+
+/* ==========================================================================
+   0. Polices auto-hébergées (sous-ensemble latin)
+   Les polices sont servies depuis le dépôt : aucune requête vers un service
+   tiers, pas de latence réseau supplémentaire, rendu du texte non bloqué.
+   ========================================================================== */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/inter-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Titillium Web";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/titilliumweb-600-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Titillium Web";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/titilliumweb-700-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Titillium Web";
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("../fonts/titilliumweb-900-latin.woff2") format("woff2");
+}
+
+/* ==========================================================================
+   1. Jetons de design
+   Identité visuelle d'origine conservée : fond noir, surfaces ardoise,
+   rouge « F1 » (#E10600) et ambre (#FFB400).
+   ========================================================================== */
+:root {
+  /* Couleurs */
+  --bg: #0b0b0f;
+  --surface: #18191e;
+  --surface-2: #1f2127;
+  --ink: #f3f4f2;
+  --muted: #9aa0a6;
+  --accent: #e10600;
+  --accent-dark: #8f0400;
+  --accent-2: #ffb400;
+  --line: #2a2c31;
+
+  /* Typographie */
+  --display: "Titillium Web", system-ui, sans-serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Rythme */
+  --radius: 2px;
+  --shell: 1120px;
+  --gutter: 1.25rem;
+  --gap: 1rem;
+
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   2. Réinitialisation et base
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+ul,
+ol {
+  margin: 0;
+}
+
+a {
+  color: var(--accent-2);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: #ffc733;
+}
+
+/* ==========================================================================
+   3. Utilitaires — lien d'évitement et focus visibles
+   ========================================================================== */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+:where(a, button, [tabindex]):focus-visible {
+  outline: 3px solid var(--accent-2);
+  outline-offset: 3px;
+  border-radius: var(--radius);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   4. En-tête « portillon » — feux de départ
+   ========================================================================== */
+.hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: min(88vh, 760px);
+  padding: 3.5rem var(--gutter) 4.5rem;
+  text-align: center;
+  border-bottom: 4px solid var(--accent);
+  background:
+    radial-gradient(ellipse at 50% 0%, #1c1010 0%, var(--bg) 60%);
+  overflow: hidden;
+}
+
+/* Ligne de damier (bord de piste) */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 6px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #000 0 24px,
+    #0c0c0c 24px 48px
+  );
+  background-size: 100% 6px;
+  background-position: bottom;
+  background-repeat: repeat-x;
+}
+
+.hero__inner {
+  max-width: 60ch;
+}
+
+.lights {
+  display: flex;
+  gap: 0.9rem;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.lights span {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 18px 3px rgba(225, 6, 0, 0.75);
+  animation: lights-off 0.45s ease forwards;
+}
+
+.lights span:nth-child(1) { animation-delay: 0.35s; }
+.lights span:nth-child(2) { animation-delay: 0.5s; }
+.lights span:nth-child(3) { animation-delay: 0.65s; }
+.lights span:nth-child(4) { animation-delay: 0.8s; }
+.lights span:nth-child(5) { animation-delay: 0.95s; }
+
+@keyframes lights-off {
+  to {
+    background: #2b2c30;
+    box-shadow: none;
+  }
+}
+
+.hero__title {
+  margin: 0.25rem 0 0;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(1.9rem, 7vw, 3.2rem);
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.hero__role {
+  margin: 0.6rem 0 0;
+  color: var(--accent-2);
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1rem, 3vw, 1.15rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.hero__meta {
+  margin: 0.9rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-top: 1.75rem;
+}
+
+.hero__hint {
+  margin: 1.5rem 0 0;
+  color: var(--muted);
+  font-family: var(--display);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Boutons */
+.cta {
+  display: inline-block;
+  padding: 0.85rem 1.9rem;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--accent-dark);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.cta:hover,
+.cta:focus-visible {
+  background: #c10500;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--accent-dark);
+}
+
+.cta:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--accent-dark);
+}
+
+.cta--ghost {
+  border-color: var(--accent-2);
+  background: transparent;
+  color: var(--accent-2);
+  box-shadow: 0 4px 0 #6b4a00;
+}
+
+.cta--ghost:hover,
+.cta--ghost:focus-visible {
+  background: rgba(255, 180, 0, 0.12);
+  color: #ffc733;
+}
+
+/* ==========================================================================
+   5. Mise en page — colonne latérale + contenu
+   ========================================================================== */
+.layout {
+  display: flex;
+  flex-direction: column;
+  max-width: var(--shell);
+  margin: 0 auto;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  align-self: flex-start;
+  width: 100%;
+  padding: 1rem var(--gutter);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.sidebar__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.9rem;
+  margin-bottom: 0.75rem;
+}
+
+.car-number {
+  margin: 0;
+  color: var(--accent);
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.place {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.contact {
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+}
+
+.contact a {
+  display: inline-block;
+  padding: 0.35rem 0;
+  font-family: var(--display);
+  letter-spacing: 0.02em;
+}
+
+.content {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 2.25rem var(--gutter) 3.5rem;
+}
+
+/* ==========================================================================
+   6. Sommaire (navigation)
+   ========================================================================== */
+.toc ul {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0 0 0.25rem;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.toc ul::-webkit-scrollbar {
+  display: none;
+}
+
+.toc li {
+  flex: 0 0 auto;
+}
+
+.toc a {
+  display: block;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: #d7dadc;
+  font-family: var(--display);
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.toc a:hover,
+.toc a:focus-visible {
+  border-color: var(--accent-2);
+  color: var(--accent-2);
+}
+
+.toc a[aria-current="location"] {
+  border-color: var(--accent);
+  background: rgba(225, 6, 0, 0.15);
+  color: var(--ink);
+  box-shadow: inset 0 2px 0 var(--accent);
+}
+
+/* ==========================================================================
+   7. Sections du CV
+   ========================================================================== */
+section {
+  margin-bottom: 3rem;
+  scroll-margin-top: 9.5rem;
+}
+
+section:last-child {
+  margin-bottom: 0;
+}
+
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1.15rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 3px solid var(--accent);
+  color: var(--ink);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+h2::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--accent);
+  flex: 0 0 auto;
+}
+
+.lead {
+  max-width: 62ch;
+  color: var(--muted);
+  font-size: 1.02rem;
+}
+
+/* Chronologie (formation / expérience) */
+.timeline {
+  margin: 0;
+  padding: 0 0 0 1.6rem;
+  border-left: 2px solid var(--line);
+  list-style: none;
+}
+
+.entry {
+  position: relative;
+  padding: 0 0 1.9rem;
+}
+
+.entry:last-child {
+  padding-bottom: 0;
+}
+
+/* Pastille damier façon drapeau à damier */
+.entry::before {
+  content: "";
+  position: absolute;
+  left: -1.78rem;
+  top: 0.35rem;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius);
+  background: conic-gradient(
+    #f3f4f2 0 25%,
+    #2a2c31 0 50%,
+    #f3f4f2 0 75%,
+    #2a2c31 0
+  );
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--accent);
+}
+
+.entry h3 {
+  margin: 0 0 0.2rem;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.entry__detail {
+  margin: 0 0 0.15rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.entry__org {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.entry time,
+.entry__date {
+  display: inline-block;
+  margin: 0.3rem 0 0.5rem;
+  color: var(--accent-2);
+  font-family: var(--display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.entry ul {
+  margin: 0.4rem 0 0;
+  padding-left: 1.15rem;
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
+.entry li {
+  margin-bottom: 0.25rem;
+}
+
+.entry li::marker {
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   8. Composants
+   ========================================================================== */
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skills li {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: 0.9rem;
+}
+
+.skills li::before {
+  content: "🔧 ";
+}
+
+.lang-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  max-width: 460px;
+  margin: 0;
+}
+
+.lang-grid > div {
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.lang-grid dt {
+  font-family: var(--display);
+  font-weight: 700;
+}
+
+.lang-grid dd {
+  margin: 0.2rem 0 0;
+  color: var(--accent-2);
+  font-family: var(--display);
+  font-size: 0.8rem;
+}
+
+.interests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.interests li {
+  padding: 0.55rem 0.95rem;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* ==========================================================================
+   9. Pied de page
+   ========================================================================== */
+.footer {
+  flex: 0 0 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 1.5rem var(--gutter);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--display);
+  font-size: 0.82rem;
+}
+
+.footer p {
+  margin: 0;
+}
+
+.footer a {
+  display: inline-block;
+  padding: 0.25rem 0;
+  color: var(--accent-2);
+}
+
+/* ==========================================================================
+   10. Points de rupture
+   Mobile : colonne unique, barre de navigation compacte et fixe.
+   Ordinateur : colonne latérale sticky et sommaire vertical.
+   ========================================================================== */
+@media (min-width: 860px) {
+  :root {
+    --gutter: 2rem;
+  }
+
+  .hero {
+    min-height: min(92vh, 820px);
+  }
+
+  .layout {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0 2rem;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 0;
+    flex: 0 0 300px;
+    width: 300px;
+    max-height: 100vh;
+    padding: 2.25rem 1.75rem;
+    border-right: 1px solid var(--line);
+    border-bottom: none;
+    overflow-y: auto;
+  }
+
+  .sidebar__top {
+    display: block;
+    margin-bottom: 1.6rem;
+  }
+
+  .car-number {
+    font-size: 2.4rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .place {
+    font-size: 0.9rem;
+  }
+
+  .toc ul {
+    display: block;
+    overflow: visible;
+    padding: 0;
+  }
+
+  .toc li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .toc li::before {
+    content: "";
+    width: 10px;
+    height: 2px;
+    background: var(--accent);
+    flex: 0 0 auto;
+  }
+
+  .toc a {
+    padding: 0.25rem 0;
+    border: none;
+    background: none;
+    color: #d7dadc;
+    white-space: normal;
+  }
+
+  .toc a:hover,
+  .toc a:focus-visible {
+    border-color: transparent;
+    border-bottom: 1px solid var(--accent-2);
+    color: var(--accent-2);
+  }
+
+  .toc a[aria-current="location"] {
+    border-bottom: 1px solid var(--accent-2);
+    background: none;
+    color: var(--accent-2);
+    box-shadow: none;
+  }
+
+  .contact {
+    margin-top: 2rem;
+    font-size: 0.9rem;
+  }
+
+  .content {
+    flex: 1 1 0;
+    padding: 2.75rem 2.25rem 4rem;
+  }
+
+  section {
+    scroll-margin-top: 1.5rem;
+  }
+
+  .footer {
+    padding: 1.5rem 2.25rem;
+  }
+}
+
+/* Très petits écrans : on évite les débordements horizontaux */
+@media (max-width: 380px) {
+  .cta {
+    padding: 0.75rem 1.2rem;
+    font-size: 0.85rem;
+  }
+
+  .content {
+    padding-top: 1.75rem;
+  }
+}
+
+/* ==========================================================================
+   11. Impression / export PDF
+   ========================================================================== */
+@media print {
+  :root {
+    --bg: #fff;
+    --surface: #fff;
+    --surface-2: #fff;
+    --ink: #000;
+    --muted: #333;
+    --accent: #000;
+    --accent-2: #000;
+    --line: #bbb;
+    color-scheme: light;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  .skip-link,
+  .lights,
+  .hero__actions,
+  .hero__hint,
+  .toc,
+  .contact {
+    display: none !important;
+  }
+
+  .hero {
+    min-height: 0;
+    padding: 0 0 1rem;
+    border-bottom: 2px solid #000;
+    background: none;
+  }
+
+  .hero::after {
+    display: none;
+  }
+
+  .hero__title {
+    font-size: 22pt;
+  }
+
+  .hero__role {
+    color: #000;
+    font-size: 12pt;
+  }
+
+  .hero__meta {
+    color: #333;
+  }
+
+  .layout {
+    display: block;
+    max-width: none;
+  }
+
+  .sidebar {
+    position: static;
+    max-height: none;
+    padding: 0.75rem 0;
+    border: none;
+    border-bottom: 1px solid var(--line);
+    overflow: visible;
+  }
+
+  .sidebar__top {
+    display: flex;
+    margin-bottom: 0;
+  }
+
+  .car-number {
+    font-size: 14pt;
+  }
+
+  .content {
+    padding: 1.25rem 0 0;
+  }
+
+  section {
+    margin-bottom: 1.25rem;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .entry,
+  .skills li,
+  .interests li {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  h2 {
+    font-size: 12pt;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  a {
+    color: #000;
+  }
+
+  .footer {
+    padding: 0.75rem 0 0;
+    border-top: 1px solid var(--line);
+  }
+}
+
+/* ==========================================================================
+   12. Préférences système
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  /* Les feux restent éteints, sans animation */
+  .lights span {
+    animation: none;
+    background: #2b2c30;
+    box-shadow: none;
+  }
+}

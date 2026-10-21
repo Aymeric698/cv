@@ -1,0 +1,7 @@
+# Archive local de la V1 (sauvegarde de travail, non publié)
+_archive/
+# OS / éditeurs
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/

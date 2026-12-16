@@ -1078,3 +1078,148 @@ footer .footer__brand-block { min-width: 0; }
   .contact-card::before, .cta::after,
   .section::before, .section::after { display: none !important; }
 }
+
+
+/* ==========================================================================
+   17b. Identite paddock — fiches monoplace et tableau de bord
+   ========================================================================== */
+
+/* Fiche pilote : ports de donnees et lignes de diagnostic au survol */
+.profile-card { position: relative; overflow: hidden; }
+.profile-card::after {
+  content: "";
+  position: absolute; top: 0; right: 0;
+  width: 58px; height: 58px;
+  background: repeating-linear-gradient(90deg, rgba(243,244,242,0.035) 0 2px, transparent 2px 8px);
+  pointer-events: none;
+}
+.telemetry-list__row { transition: background 0.18s ease; }
+.telemetry-list__row:hover { background: rgba(255,180,0,0.045); }
+.status-live::before {
+  content: "";
+  display: inline-block; width: 6px; height: 6px;
+  margin-right: 0.45rem; border-radius: 50%;
+  background: #6dff8a;
+  box-shadow: 0 0 8px rgba(109,255,138,0.65);
+}
+
+/* Chronologie : pit lane plus lisible, repere de stand au survol */
+.timeline { border-left: 2px solid rgba(225,6,0,0.3); }
+.timeline--stops { border-left-color: rgba(255,180,0,0.3); }
+.timeline__item:hover .timeline__marker {
+  box-shadow: 0 0 0 6px rgba(225,6,0,0.13), 0 0 18px rgba(225,6,0,0.35);
+}
+.timeline--stops .timeline__item:hover .timeline__marker {
+  box-shadow: 0 0 0 6px rgba(255,180,0,0.13), 0 0 18px rgba(255,180,0,0.3);
+}
+
+/* Cartes : coin technique et ligne de diagnostic animee au survol */
+.card { border-top-color: rgba(225,6,0,0.55); }
+.card::before {
+  background:
+    linear-gradient(135deg, transparent 50%, rgba(255,255,255,0.045) 50%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 9px);
+}
+.card::after {
+  content: "";
+  position: absolute; right: 0; bottom: 0; left: 0; height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s ease;
+  pointer-events: none;
+}
+.card:hover::after { transform: scaleX(1); }
+.card__badge {
+  border-left: 2px solid currentColor;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04);
+}
+.card--experience { border-top-color: rgba(255,180,0,0.55); }
+.card--experience::after { background: linear-gradient(90deg, var(--accent-2), var(--accent), transparent); }
+.tag {
+  border-top-color: rgba(255,180,0,0.22);
+  background: linear-gradient(180deg, #17181c, #121317);
+}
+
+/* Competences : jauges de tableau de bord (largeur reliee a --level) */
+.skill-card { position: relative; overflow: hidden; border-top-color: rgba(225,6,0,0.78); }
+.skill-card::after {
+  content: "";
+  position: absolute; right: -18px; bottom: -18px;
+  width: 80px; height: 80px; border-radius: 50%;
+  border: 1px solid rgba(225,6,0,0.12);
+  box-shadow: 0 0 0 12px rgba(225,6,0,0.04), 0 0 0 24px rgba(225,6,0,0.025);
+  pointer-events: none;
+  transition: border-color 0.25s ease;
+}
+.skill-card:hover::after { border-color: rgba(255,180,0,0.25); }
+.skill-card__icon {
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.14), rgba(225,6,0,0.14) 58%, rgba(225,6,0,0.04));
+}
+.level-bar { height: 6px; border: 1px solid rgba(255,255,255,0.05); }
+.level-bar__fill { width: var(--level, 55%); }
+
+/* Langues : compteurs carburant avec graduations */
+.lang-card {
+  position: relative; overflow: hidden;
+  border-left: 0; border-top: 3px solid var(--accent-2);
+}
+.lang-card::after {
+  content: "";
+  position: absolute; top: 0; right: 0;
+  width: 54px; height: 54px;
+  background: linear-gradient(225deg, transparent 50%, rgba(255,180,0,0.14) 50%);
+  pointer-events: none;
+}
+.lang-card__meter { position: relative; height: 12px; }
+.lang-card__meter::after {
+  content: "";
+  position: absolute; top: 2px; right: 2px; bottom: 2px; left: 2px;
+  background: repeating-linear-gradient(90deg, transparent 0 19px, rgba(0,0,0,0.32) 19px 20px);
+  pointer-events: none;
+}
+.lang-card__meter-fill {
+  background: repeating-linear-gradient(90deg, var(--accent-2) 0 14px, #d99a00 14px 16px);
+}
+
+/* Centres d'interet : temoin lumineux et icone qui s'anime legerement */
+.interest-card { position: relative; overflow: hidden; border-left: 3px solid transparent; }
+.interest-card::before {
+  content: "";
+  position: absolute; top: 0; bottom: 0; left: 0; width: 3px;
+  background: var(--accent-2);
+  transform: scaleY(0.3);
+  transform-origin: center;
+  transition: transform 0.22s ease;
+}
+.interest-card:hover::before { transform: scaleY(1); }
+.interest-card__icon { transition: transform 0.25s ease; }
+.interest-card:hover .interest-card__icon { transform: rotate(-6deg) scale(1.04); }
+
+/* Pied de page : sortie de stand et plaque du numero */
+.footer {
+  background:
+    radial-gradient(ellipse 60% 90% at 90% 0%, rgba(225,6,0,0.08), transparent 70%),
+    #0d0d10;
+}
+.footer__flag { height: 18px; opacity: 0.9; box-shadow: 0 -1px 0 rgba(225,6,0,0.3); }
+footer .footer__brand-mark {
+  display: inline-block;
+  padding: 0.05rem 0.4rem;
+  border: 1px solid rgba(225,6,0,0.45);
+  background: rgba(225,6,0,0.08);
+}
+
+@media (max-width: 699px) {
+  .skill-card::after { width: 60px; height: 60px; right: -22px; bottom: -22px; }
+  .lang-card::after { width: 44px; height: 44px; }
+  .interest-card__icon { width: 40px; height: 40px; }
+}
+
+@media print {
+  .profile-card::after, .card::after,
+  .skill-card::after, .lang-card::after, .lang-card__meter::after,
+  .interest-card::before, .status-live::before { display: none !important; }
+  .level-bar__fill { width: var(--level, 55%) !important; }
+}

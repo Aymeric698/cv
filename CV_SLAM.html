@@ -35,6 +35,7 @@
   <link rel="preload" href="assets/fonts/titilliumweb-900-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/titilliumweb-700-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/grand-prix.css">
 
   <script type="application/ld+json">
   {
@@ -632,6 +633,34 @@
     </footer>
   </div>
 
+  <!-- Ajout GP (complementaire) : circuit de progression + feux + ligne d'arrivee + easter egg -->
+  <div class="gp-progress" role="group" aria-label="Progression du parcours">
+    <div class="gp-progress__head"><span>Tour</span><span class="gp-progress__pct">0 %</span></div>
+    <svg class="gp-progress__svg" viewBox="0 0 120 80" aria-hidden="true" focusable="false">
+      <path class="gp-progress__track-bg" d="M18 58 C10 52, 10 36, 22 28 C34 20, 50 30, 58 24 C68 16, 64 8, 78 10 C92 12, 102 24, 96 36 C90 48, 76 44, 70 52 C62 62, 46 68, 34 64"/>
+      <path class="gp-progress__track-fill" d="M18 58 C10 52, 10 36, 22 28 C34 20, 50 30, 58 24 C68 16, 64 8, 78 10 C92 12, 102 24, 96 36 C90 48, 76 44, 70 52 C62 62, 46 68, 34 64"/>
+      <circle class="gp-progress__start" cx="18" cy="58" r="2.5"/>
+      <rect class="gp-progress__finish-flag" x="31" y="60" width="6" height="5"/>
+      <circle class="gp-progress__marker" cx="18" cy="58" r="4.5"/>
+    </svg>
+    <p class="gp-progress__label">Progression du CV <button type="button" class="gp-replay" id="gp-replay" aria-label="Replay : rejouer les feux de départ">Replay</button></p>
+  </div>
+
+  <div class="gp-start" aria-hidden="true">
+    <span class="gp-start__label">Depart</span>
+    <span class="gp-start__lights" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+    <span class="gp-start__go">GO</span>
+  </div>
+
+  <div class="gp-finish" role="status" aria-live="polite" aria-atomic="true">
+    <span class="gp-finish__flag" aria-hidden="true"></span>
+    <p class="gp-finish__text">Ligne d'arrivée !<small>Merci d'avoir parcouru le CV.</small></p>
+  </div>
+
+  <div class="gp-toast" aria-hidden="true"></div>
+  <p class="gp-sr gp-live" aria-live="polite" aria-atomic="true"></p>
+
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/grand-prix.js" defer></script>
 </body>
 </html>

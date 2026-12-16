@@ -227,17 +227,24 @@ body::after {
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 10px 24px rgba(0,0,0,0.5);
 }
 .lights span {
+  position: relative;
   width: 22px; height: 22px; border-radius: 50%;
+  background: #2b2c30;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.8);
+}
+.lights span::before {
+  content: "";
+  position: absolute; inset: 0; border-radius: 50%;
   background: var(--accent);
   box-shadow: 0 0 18px 4px rgba(225, 6, 0, 0.75), inset 0 -2px 4px rgba(0,0,0,0.4);
   animation: lights-off 0.45s ease forwards;
 }
-.lights span:nth-child(1) { animation-delay: 0.35s; }
-.lights span:nth-child(2) { animation-delay: 0.5s; }
-.lights span:nth-child(3) { animation-delay: 0.65s; }
-.lights span:nth-child(4) { animation-delay: 0.8s; }
-.lights span:nth-child(5) { animation-delay: 0.95s; }
-@keyframes lights-off { to { background: #2b2c30; box-shadow: inset 0 2px 5px rgba(0,0,0,0.8); } }
+.lights span:nth-child(1)::before { animation-delay: 0.35s; }
+.lights span:nth-child(2)::before { animation-delay: 0.5s; }
+.lights span:nth-child(3)::before { animation-delay: 0.65s; }
+.lights span:nth-child(4)::before { animation-delay: 0.8s; }
+.lights span:nth-child(5)::before { animation-delay: 0.95s; }
+@keyframes lights-off { to { opacity: 0; } }
 
 .hero__title {
   margin: 0.2rem 0 0;
@@ -867,7 +874,7 @@ body::after {
   }
   .js .reveal { opacity: 1 !important; transform: none !important; }
   .level-bar__fill, .lang-card__meter-fill { transform: none !important; }
-  .lights span { animation: none; background: #2b2c30; box-shadow: inset 0 2px 5px rgba(0,0,0,0.8); }
+  .lights span::before { animation: none; opacity: 0; }
   .hero__scroll-line::after { animation: none; display: none; }
 }
 @media (prefers-contrast: more) {
@@ -937,8 +944,8 @@ footer .footer__brand-block { min-width: 0; }
   background: repeating-linear-gradient(90deg, var(--accent) 0 26px, var(--kerb-light) 26px 52px);
   opacity: 0.22;
 }
-.bg-decor__track path:nth-child(2) { animation: track-flow 16s linear infinite; }
-@keyframes track-flow { to { stroke-dashoffset: -64; } }
+.bg-decor__track path:nth-child(2) { animation: track-flow 16s ease-in-out infinite; }
+@keyframes track-flow { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.7; } }
 
 /* Hero : write de piste plus fourni, enseigne pilot light, sheen sur les boutons */
 .hero::before {
@@ -955,7 +962,7 @@ footer .footer__brand-block { min-width: 0; }
   border-color: #4a4b50;
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.09), 0 12px 26px rgba(0,0,0,0.55);
 }
-.lights span { box-shadow: 0 0 20px 5px rgba(225,6,0,0.7), inset 0 -2px 4px rgba(0,0,0,0.4); }
+.lights span::before { box-shadow: 0 0 20px 5px rgba(225,6,0,0.7), inset 0 -2px 4px rgba(0,0,0,0.4); }
 .hero__telemetry {
   border-top: 2px solid var(--accent);
   border-bottom: 1px solid rgba(255,255,255,0.06);

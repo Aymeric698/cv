@@ -1,356 +1,254 @@
 # AUTO_EVALUATION — Suivi d'évolution du CV web
 
-**Projet :** `CV_SLAM.html` — CV en ligne d'Aymeric Bertin-Mourot
-**Site :** <https://aymeric698.github.io/cv/>
-**Date de l'audit :** 21 octobre 2026
-**Environnement de mesure :** Windows 11, Google Chrome 155.0.8059.85, Lighthouse 13.5.0,
-serveur local `http.server` (Python 3.14), site servi aussi en HTTPS via un tunnel
-temporaire pour vérifier le comportement depuis l'extérieur.
+**Projet :** `CV_SLAM.html` — CV en ligne d'Aymeric Bertin-Mourot  
+**Site public :** <https://aymeric698.github.io/cv/>  
+**Dépôt :** `https://github.com/Aymeric698/cv.git` (`main`, `origin`)  
+**Date de l'audit final :** 16 décembre 2026  
+**Environnement de mesure final :** Windows 11, navigateur Chromium piloté (HeadlessChromium 158.0.8127.107), Lighthouse 13.8.0 via PageSpeed Insights, Lighthouse intégré au navigateur local, validateur Nu du W3C et validateur CSS Jigsaw du W3C.
 
 ---
 
-## A. État initial — V1
+## 0. Historique des versions
+
+| Version | Commit | Date | État |
+|---|---|---|---|
+| **V1** | avant publication | 21/10/2026 | CV mono-fichier, contenu masqué derrière un `<details class="gate">`, 6 erreurs W3C. Mesures historiques conservées en section A. |
+| **V2** | `6e479dd` | 16/12/2026 (publié) | Première publication GitHub Pages : fichiers séparés, portillon supprimé, SEO et accessibilité corrigés. Snapshot archivé dans `_archive/v2_before_refonte/` (ignoré par Git). |
+| **V3 — refonte finale** | `259e7e1` | 16/12/2026 | Refonte F1 complète conservant 100 % du contenu : décor circuit/carbone/feux, composants en cartes, responsive, accessibilité et validations renforcées. C'est la version analysée en sections C et D. |
+
+---
+
+## A. État initial — V1 (historique)
 
 ### Description
 
-Site CV **mono-fichier** (`CV_SLAM.html`, 12,7 Ko) : tout le HTML, le CSS et un bloc
-JSON-LD étaient dans un seul fichier. Identité visuelle « course automobile » :
-fond noir `#0B0B0F`, surfaces ardoise `#18191E`, rouge F1 `#E10600`, ambre `#FFB400`,
-polices Titillium Web (titres) et Inter (textes) chargées depuis Google Fonts.
+Site CV **mono-fichier** (`CV_SLAM.html`, 12,7 Ko) : tout le HTML, le CSS et un bloc JSON-LD étaient dans un seul fichier. Identité visuelle « course automobile » : fond noir `#0B0B0F`, surfaces ardoise `#18191E`, rouge F1 `#E10600`, ambre `#FFB400`, polices Titillium Web (titres) et Inter (textes) chargées depuis Google Fonts.
 
-L'ensemble du CV était enfermé dans un `<details class="gate">` : à l'arrivée sur la
-page, l'utilisateur voyait un écran plein de type « grille de départ F1 » (5 feux
-rouges qui s'éteignent au clic) et **devait cliquer pour lire le CV**. La barre
-latérale (numéro 42, localisation, sommaire, lien GitHub) était un `<aside>` sticky
-de 280 px ; le contenu occupait la colonne de droite.
+L'ensemble du CV était enfermé dans un `<details class="gate">` : à l'arrivée sur la page, l'utilisateur voyait un écran plein de type « grille de départ F1 » (5 feux rouges qui s'éteignent au clic) et **devait cliquer pour lire le CV**. La barre latérale (numéro 42, localisation, sommaire, lien GitHub) était un `<aside>` sticky de 280 px ; le contenu occupait la colonne de droite.
 
-### Points forts
+### Points forts de V1
 
 - Direction artistique forte et cohérente, immédiatement reconnaissable.
-- Contenu complet et exact : profil, formation, 2 stages, 6 compétences, 2 langues,
-  3 centres d'intérêt, coordonnées.
-- Bonne base sémantique déjà présente : `lang="fr"`, `<header>`/`<nav>`/`<main>`/
-  `<section>`/`<footer>`, `aria-labelledby` sur les sections, JSON-LD `Person` valide.
+- Contenu complet et exact : profil, formation, 2 stages, compétences, langues, centres d'intérêt.
+- Bonne base sémantique déjà présente : `lang="fr"`, `<header>`/`<nav>`/`<main>`/`<section>`/`<footer>`, `aria-labelledby` sur les sections, JSON-LD `Person`.
 - `prefers-reduced-motion` déjà traité, lien d'évitement présent.
 - Aucune dépendance lourde, aucune image, poids total de 12 Ko.
 
-### Points faibles et problèmes constatés
+### Points faibles et problèmes constatés en V1
 
 | # | Problème | Impact |
 |---|---|---|
-| 1 | **Contenu caché derrière un `<details>` fermé** | Le CV n'est ni indexable, ni lisible sans clic, ni imprimable, ni partageable directement en ancre (`#profil` ne fonctionne pas) |
-| 2 | `<main>` à l'intérieur de `<details>` | Repère `main` non exposé → **landmark-one-main en échec** |
-| 3 | `<div>` et `<p>` interdits dans `<summary>` | **2 erreurs HTML** W3C |
-| 4 | `<time datetime="2026-02-09/2026-02-13">` | **2 erreurs HTML** W3C (format de date invalide) |
-| 5 | `<time>2026 — en cours</time>` | **1 erreur HTML** W3C (texte non conforme au format date) |
-| 6 | Bouton d'accueil rouge `#0B0B0F` sur fond rouge `#E10600` | **Contraste 3,95:1 → échec WCAG AA** (texte normal) |
-| 7 | Aucun favicon | **Erreur 404 dans la console** (signalée par Lighthouse) |
-| 8 | `aria-label` sur `<summary>` | Le nom accessible du résumé masquait le titre `h1` pour les lecteurs d'écran |
-| 9 | Pas de `<meta canonical>`, pas d'`og:image`, pas de `twitter:card` | Partage social dégradé, pas de consolidation d'URL |
+| 1 | **Contenu caché derrière un `<details>` fermé** | Le CV n'était ni indexable, ni lisible sans clic, ni imprimable, ni partageable directement en ancre |
+| 2 | `<main>` à l'intérieur de `<details>` | Repère `main` non exposé → `landmark-one-main` en échec |
+| 3 | `<div>` et `<p>` interdits dans `<summary>` | 2 erreurs HTML W3C |
+| 4 | `<time datetime="2026-02-09/2026-02-13">` | 2 erreurs HTML W3C (format de date invalide) |
+| 5 | `<time>2026 — en cours</time>` | 1 erreur HTML W3C (texte non conforme au format date) |
+| 6 | Bouton d'accueil rouge `#0B0B0F` sur fond rouge `#E10600` | Contraste 3,95:1 → échec WCAG AA |
+| 7 | Aucun favicon | Erreur 404 dans la console |
+| 8 | `aria-label` sur `<summary>` | Le nom accessible masquait le titre `h1` |
+| 9 | Pas de `<meta canonical>`, pas d'`og:image`, pas de `twitter:card` | Partage social dégradé, URL non consolidée |
 | 10 | Pas de `robots.txt`, pas de `sitemap.xml` | Pas de plan d'indexation |
-| 11 | Navigation verticale de liens de 21 px de haut | Cibles tactiles trop petites (< 24 px) |
-| 12 | Polices via Google Fonts | Requête tierce bloquante, latence, dépendance externe (RGPD) |
-| 13 | Aucune feuille de style d'impression | Un CV imprimé sur fond noir est illisible / gaspille l'encre |
-| 14 | Pas d'ancres navigables au clavier hors `<details>` | Navigation clavier dégradée |
+| 11 | Navigation verticale de liens de 21 px de haut | Cibles tactiles trop petites |
+| 12 | Polices via Google Fonts | Requête tierce bloquante, latence, dépendance externe |
+| 13 | Aucune feuille de style d'impression | CV imprimé sur fond noir illisible |
+| 14 | Pas d'ancres navigables hors `<details>` | Navigation clavier dégradée |
 
 ### Premières validations (mesures réelles, V1)
 
 | Contrôle | Résultat V1 | Détail |
 |---|---|---|
-| **W3C Validator** (`validator.w3.org/nu`) | **6 erreurs, 0 avertissement** | 2 × `<div>`/`<p>` dans `<summary>`, 1 × `<main>` dans `<details>`, 1 × `<time>` sans format valide, 2 × `datetime` invalide |
-| **Lighthouse 13.5.0 — mobile** | **Perf 99 · Access 92 · BP 96 · SEO 100** | Échecs : `color-contrast` (bouton d'accueil, poids 7), `landmark-one-main` (poids 3), `errors-in-console` (favicon 404) |
+| **W3C Nu** | **6 erreurs, 0 avertissement** | `div`/`p` dans `<summary>`, `<main>` dans `<details>`, `datetime` invalides, `<time>` mal formé |
+| **Lighthouse 13.5.0 — mobile** | **Perf 99 · Access 92 · BP 96 · SEO 100** | Échecs : `color-contrast`, `landmark-one-main`, `errors-in-console` |
 | **Lighthouse 13.5.0 — desktop** | **Perf 100 · Access 92 · BP 96 · SEO 100** | Mêmes 3 échecs |
-| **Audit SEO local** (30 points de contrôle) | **21/30** | Échecs : `canonical` absente, `og:image`, `og:url`, `twitter:card`, `theme-color`, `robots.txt`, `sitemap.xml`, favicon, longueur du `<title>` (45 car.) |
-| **Outiref** | **Non mesuré** | L'outil est protégé par un reCAPTCHA v3 invisible : toute soumission automatisée renvoie « Une erreur est survenue, merci de recommencer ». Contrôle manuel obligatoire (recettes en section C). |
-| **PageSpeed Insights** | **Non mesuré en ligne** | L'API publique `pagespeedonline/v5` répond **HTTP 429** (`quota_limit_value: "0"`) sans clé API personnelle, et l'interface `pagespeed.web.dev` est une application JavaScript interactive. Les mesures ont été faites avec Lighthouse 13.5.0, qui est **le moteur exact** de PageSpeed Insights. |
+| **Audit SEO local** (30 points) | **21/30** | Absence de canonical, OG/Twitter, theme-color, robots.txt, sitemap.xml, favicon ; titre trop court |
+| **Outiref / PageSpeed (en V1)** | **Non mesurés à l'époque** | Outiref : reCAPTCHA ; API PSI : HTTP 429. Les deux outils ont finalement été exécutés en V3 via l'interface web (section C). |
 
 ---
 
 ## B. Améliorations réalisées
 
-### B.1 — Ouverture du CV (correction structurelle majeure)
+### B.1 — Ouverture du CV (V2, correction structurelle majeure)
 
-- **Problème :** tout le CV était masqué par un `<details>` fermé (points 1, 2, 8, 14).
-- **Correction :** le « portillon » devient un **en-tête `<header>` permanent** : les 5
-  feux rouges s'éteignent automatiquement au chargement (animation CSS), et l'ancien
-  texte cliquable « Feux éteints, accéder au CV » devient un **bouton d'appel à
-  l'action** (ancre vers `#profil`) accompagné du message « Feux éteints — le CV est
-  ouvert ». Aucun clic n'est plus nécessaire pour lire le CV.
-- **Pourquoi :** un CV publié doit être lisible immédiatement, imprimable,
-  partageable via une ancre, indexable, et lisible par un lecteur d'écran. C'était le
-  défaut structurel le plus lourd de la V1.
-- **Bénéfice :** contenu visible dès l'arrivée, repère `main` exposé, anchors
-  fonctionnelles, indexation complète, aucune perte d'identité (visuels quasi
-  identiques : dégradé radial, damier de piste, feux, typo, couleurs).
+Le « portillon » est devenu un **en-tête `<header>` permanent** : les 5 feux s'éteignent automatiquement au chargement, le clic n'est plus nécessaire, le repère `main` est exposé, les ancres fonctionnent et le contenu est imprimable et indexable. L'identité visuelle (feux, damier, couleurs, numéro 42) a été conservée.
 
-### B.2 — Correction des 6 erreurs HTML
+### B.2 — Correction des 6 erreurs HTML (V2)
 
-| Erreur | Correction | Raison |
-|---|---|---|
-| `<div>` non autorisé dans `<summary>` | Suppression du `<details>`/`<summary>` | Contenu désormais dans `<header>` + `<main>` |
-| `<p>` non autorisé dans `<summary>` | idem | idem |
-| `<main>` interdit dans `<details>` | `<main>` placé directement dans `.layout` | Structure HTML5 conforme |
-| `datetime="2026-02-09/2026-02-13"` | Deux balises `<time datetime="2026-02-09">9</time> — <time datetime="2026-02-13">13</time> février 2026` | Le format `a/b` n'est pas une date HTML valide ; les deux bornes restent lisibles par machine |
-| `<time>2026 — en cours</time>` | `<time datetime="2026">2026</time> — en cours` | Seule la partie date est wrappée, le texte reste lisible |
+`<details>`/`<summary>` supprimés ; `<main>` placé directement dans `.layout` ; la plage de stage est exprimée avec deux `<time datetime>` valides ; `<time datetime="2026">2026</time> — en cours`. Résultat W3C : **0 erreur**.
 
-**Bénéfice :** 0 erreur (contre 6 en V1) sur le validateur W3C, et dates désormais
-interprétables par un navigateur ou un moteur de recherche.
+### B.3 — Structure sémantique (V2, renforcée en V3)
 
-### B.3 — Structure sémantique enrichie
-
-- `<header class="hero">` (en-tête), `<nav class="toc" aria-label="Sommaire du CV">`,
-  `<main class="content" id="contenu">`, 6 `<section aria-labelledby="…">`,
-  `<aside class="sidebar" aria-label="Profil et coordonnées">`, `<footer class="footer">`.
-- Chaque section est reliée à son titre par `aria-labelledby` (référence à des `id`
-  renommés `titre-profil`, `titre-formation`…).
-- Hiérarchie des titres : `h1` unique (nom) → `h2` (rubriques) → `h3` (entrées).
-- Listes : `<ol class="timeline">` pour la chronologie, `<ul>` pour les compétences et
-  les centres d'intérêt, **`<dl>`/`<dt>`/`<dd>`** pour les langues (relation
-  langue ↔ niveau).
-- Deux entrées de formation/exposition portent une mention secondaire
-  (`entry__detail`) pour le nom complet du BTS — reprise du texte du profil existant,
-  aucune information inventée.
+`<header class="hero">`, `<nav class="toc" aria-label="Sommaire du CV">`, `<main id="contenu">`, 6 `<section aria-labelledby="…">`, `<aside class="sidebar">`, `<footer class="footer">`. Hiérarchie `h1` unique → `h2` → `h3`. Listes `<ol>`/`<ul>` et relations langue ↔ niveau avec `<dl>`/`<dt>`/`<dd>`.
 
 ### B.4 — Accessibilité
 
-| Problème | Correction | Bénéfice attendu |
-|---|---|---|
-| Contraste 3,95:1 sur le bouton d'accueil | Texte **blanc** `#FFF` sur rouge `#E10600` → **4,97:1** | Conformité WCAG AA (texte normal) |
-| Cibles tactiles < 24 px | `padding` ajouté sur `.toc a`, `.contact a`, `.footer a` (liens de 17-21 px → ≥ 25 px) | WCAG 2.5.8 (taille de cible) |
-| Focus peu visible | Anneau `outline: 3px solid var(--accent-2)` avec `outline-offset: 3px` sur `:focus-visible` | Navigation clavier visible |
-| Lien d'évitement peu lisible | Texte « Aller au contenu principal », cible `#contenu` (le `<main>`) | Accès direct au contenu |
-| Navigation clavier | Ordre du document logique, aucun `tabindex` positif, `aria-current="location"` sur la section active | Navigation clavier complète |
-| Contenu du `<summary>` masqué par `aria-label` | Suppression de l'`aria-label` (le contenu visible est le nom accessible) | Nom complet restitué au lecteur d'écran |
-| Animations | `prefers-reduced-motion` : animations et transitions désactivées, feux éteints sans animation | Respect du réglage système |
-| Couleur seule | L'état actif combine couleur + bordure rouge + ombre interne ; les puces de liste ont un `::marker` rouge | Information jamais portée par la couleur seule |
-| `lang="fr"` | Conservé + `lang` déclaré au niveau du document | Prononciation correcte |
+Contraste corrigé, cibles tactives ≥ 24 px, anneau de focus visible, lien d'évitement, `aria-current="location"` sur la section active, `prefers-reduced-motion` respecté, information jamais portée par la seule couleur, `lang="fr"`.
 
-### B.5 — Responsive (mobile-first)
+### B.5 — Responsive
 
-- **Base mobile** (une colonne) puis rupture à **860 px** (tablette/ordinateur).
-- **Mobile (390 px mesuré)** : en-tête, barre de navigation horizontale défilante
-  (puces), colonne de contenu pleine largeur.
-- **Tablette (820 px mesuré)** : navigation identique à la version mobile, contenu
-  pleine largeur.
-- **Ordinateur (1440 px mesuré)** : colonne latérale de 300 px **sticky** à gauche,
-  contenu à droite, largeur totale 1120 px centrée.
-- `scroll-margin-top: 9.5rem` sur mobile (le sommaire fixe ne masque plus le titre
-  de section lors d'un clic sur une ancre).
-- Contrôle automatisé via CDP à 3 largeurs : **aucun débordement horizontal**
-  (`scrollWidth` = largeur du viewport aux trois points de rupture).
+Base mobile une colonne, ruptures à **700 px** et **1020 px** en V3 : sommaire défilant sur mobile/tablette, barre latérale sticky de 300 px sur grand écran, grilles 2 colonnes pour compétences/langues et 3 colonnes pour les centres d'intérêt. Aucun débordement horizontal du document (`scrollWidth` = `clientWidth`). Les seuls éléments hors cadre sont des décorations voulues (glows, tracé SVG, lien d'évitement masqué hors écran).
 
-### B.6 — Ergonomie et finition visuelle
+### B.6 — Ergonomie et impression
 
-- Séparation typographique plus claire : `.entry__org` (organisme), `.entry__date`
-  (période), `.entry__detail` (précision) ; puces de liste et interlignes harmonisés.
-- Titres de section : filet rouge de 3 px (hérité) + petit carré rouge aligné.
-- Chronologie : pastille en **damier** dessinée en CSS (reprend le drapeau à damier
-  de l'identité, en version nette et lisible) au lieu de l'emoji 🏁 répété.
-- Boutons : `transform` + ombre portée au survol, enfoncement au clic.
-- Sommaire actif surligné (bandeau rouge) pendant le défilement.
-- Lien « Haut de page » ajouté dans le pied de page.
-- Bouton **« Imprimer / PDF »** : export PDF propre en un clic.
+Sommaire actif au scroll, bouton « Imprimer / PDF », retour en haut de page, cartes et badges, chronologie à pastille damier. Feuille `@media print` : fond blanc, texte noir, navigation et feux masqués, sections non coupées.
 
-### B.7 — Impressions / export PDF
+### B.7 — SEO (V2, conservé en V3)
 
-Feuille de style `@media print` dédiée : fond blanc, texte noir, navigation et feux
-masqués, en-têtes de section non coupés, entrées de CV insécables, lien de retour en
-haut de page conservé.
+`<title>` actuel (67 caractères, 12 mots) : *Aymeric Bertin-Mourot | CV BTS SIO SISR - Profil Systèmes & Réseaux*. Meta description conservée à l'identique (158 caractères), canonical, `theme-color`, `robots`, Open Graph complet avec `og:image` (1200 × 630, 43 Ko), Twitter Card, JSON-LD `Person`, favicon SVG, `robots.txt`, `sitemap.xml`.
 
-### B.8 — SEO
+### B.8 — Performance
 
-- `<title>` enrichi (« Aymeric Bertin-Mourot — CV en ligne · Étudiant BTS SIO option
-  SISR », 66 caractères) sans perdre le nom ni la spécialité.
-- `<meta name="description">` **conservé à l'identique** (158 caractères).
-- `<link rel="canonical">`, `<meta name="author">`, `<meta name="theme-color">`.
-- Open Graph complet : `og:type`, `og:site_name`, `og:title`, `og:description`,
-  `og:url`, `og:locale`, `og:image` (+ dimensions et `alt`) et `twitter:card`.
-- Image de partage `og-image.jpg` (1200 × 630) générée aux couleurs du site.
-- `robots.txt` (`Allow: /` + `Sitemap:`) et `sitemap.xml` (2 URL) ajoutés.
-- JSON-LD `Person` conservé et complété (`description`, `knowsLanguage`,
-  `knowsAbout`) — **sans aucune donnée inventée**.
-- Favicon SVG (damier rouge et noir) + lien `apple-touch-icon` → plus de 404.
+Polices auto-hébergées en `woff2` (82 Ko au total), `font-display: swap`, JS unique de 2,1 Ko chargé avec `defer`, sans dépendance ni framework, image de partage compressée, `.nojekyll`, aucun script bloquant. Trace navigateur : **0 tâche > 50 ms** sur 3,65 s après chargement (la trace ne calcule pas LCP/INP/CLS).
 
-### B.9 — Performance
+### B.9 — Organisation du dépôt
 
-- **Polices auto-hébergées** (sous-ensemble latin, `woff2`) : plus aucune requête vers
-  `fonts.googleapis.com` / `fonts.gstatic.com`. 82 Ko de polices servies par le
-  dépôt, en 4 requêtes parallèles.
-- `font-display: swap` ajouté → **le texte ne se bloque plus** pendant le
-  chargement des polices (correction d'un TBT de 300 ms constaté en V2 bêta).
-- `preload` des deux polices critiques (Inter variable + Titillium Web 900).
-- JavaScript réduit à un seul fichier de 1,5 Ko, chargé avec `defer`, sans
-  dépendance ; le site reste pleinement utilisable sans JavaScript.
-- Bootstrap **non ajouté** : le CSS existant suffisait, une bibliothèque aurait
-  alourdi le chargement et dénaturé le style d'origine.
-- Image de partage compressée : PNG 172 Ko → **JPEG 43 Ko**.
-- `.nojekyll` ajouté : GitHub Pages sert les fichiers tels quels, sans traitement
-  Jekyll ni erreur sur les dossiers `assets/`.
+`assets/css/styles.css`, `assets/js/main.js`, `assets/fonts/`, `assets/img/`, `index.html` (redirection immédiate vers `CV_SLAM.html`, sans duplication ni boucle), `.gitignore`, `.nojekyll`, `README.md`, `AUTO_EVALUATION.md`. Snapshot V1/V2 local archivé hors Git.
 
-### B.10 — Organisation du dépôt
+### B.10 — Refonte V3 (16 décembre 2026)
 
-- CSS extrait dans `assets/css/styles.css` (sections commentées, variables CSS),
-  JS dans `assets/js/main.js`, polices dans `assets/fonts/`, images dans
-  `assets/img/`.
-- `index.html` : point d'entrée GitHub Pages, redirection **immédiate** vers
-  `CV_SLAM.html` (`meta refresh` + `location.replace` + lien de repli sans
-  JavaScript + `canonical`). **Aucune duplication du code du CV, aucune boucle de
-  redirection.**
-- `.gitignore` (archive V1 locale, fichiers système), `.nojekyll`.
-- `README.md` (structure, choix techniques, publication pas à pas) et
-  `AUTO_EVALUATION.md` (ce document).
+**Objectif :** conserver tout le contenu et l'identité F1, mais transformer un CV « plat » en une page riche, décoration incluse, sans sacrifier lisibilité, performance ni accessibilité.
+
+- **HTML** : refonte intégrale de `CV_SLAM.html` (28 974 octets). Comptage vérifié : 1 `h1`, 1 `main`, 1 `nav`, 1 `header`, 1 `footer`, 6 `section`, 6 `h2`, 13 `h3`. Décor SVG en ligne (tracé de circuit), feux de départ, télémétrie, cartes, badges et barres de niveau.
+- **CSS** : `assets/css/styles.css` (36 452 octets) réorganisé en 15 sections commentées : jetons de couleur (`#E10600`, `#FFB400`), fond multicouche (dégradé, damier, trame carbone, lueurs, circuit), composants, responsive, impression, mouvement réduit. Correction du `<dl>` englobant remplacé par un `<div class="lang-grid">` avec un `<dl>` local par carte. Suppression des déclarations non standard `text-stroke` et `paint-order` ; conservation de `-webkit-text-stroke` uniquement dans `@supports not (...)`.
+- **Accessibilité** : après un premier Lighthouse local à 96 en accessibilité, le seul échec était le monogramme rouge du pied de page (contraste 3,9:1 sur fond `#0d0d10`). La couleur est passée à `#ff625a` (**6,6:1**) ; Lighthouse final : **100/100**.
+- **Contenu** : contrôle automatisé de présence de tous les éléments de `CV.md`, sans invention. Suppression d'éléments qui n'existaient pas dans la source (`42152`, `addressRegion: Loire`, `Mobilité`, pourcentages annoncés dans les `aria-label`) et retour au libellé exact « En acquisition ». Aucun `tel:`, aucun `mailto:`, aucune adresse postale.
+- **JS** : `assets/js/main.js` (2 106 octets) relu et conservé : scrollspy, bouton d'impression, reveals désactivés si `prefers-reduced-motion`.
+- **Itérations** : commit `259e7e1` poussé sur `main` sans force-push, puis vérification du build GitHub Pages et des ressources en ligne.
 
 ---
 
-## C. Résultats des validations
+## C. Résultats des validations (mesures réelles)
 
-| Outil | Résultat V1 | Corrections réalisées | Résultat final |
+| Outil | V1 | V2 | **V3 finale (16/12/2026)** |
 |---|---|---|---|
-| **W3C Validator** (`validator.w3.org/nu/?out=json`, API officielle) | **6 erreurs**, 0 avertissement — `div`/`p` dans `<summary>`, `<main>` dans `<details>`, 2 `datetime` invalides, 1 `<time>` mal formé | B.2 (correction complète de la structure et des dates) | **0 erreur, 0 avertissement** sur `CV_SLAM.html` **et** `index.html` (mesuré le 21/10/2026) |
-| **Outiref** (`outiref.fr`) | **Non mesuré** — l'outil est protégé par un reCAPTCHA v3 invisible ; soumission automatisée rejetée (« Une erreur est survenue »). V1 n'a donc jamais pu être analysé par Outiref | B.8 (canonical, OG/Twitter, theme-color, robots.txt, sitemap.xml, favicon, `<title>` à 66 car.) | **Non mesuré** pour la même raison technique — **et non parce qu'aucun correctif n'aurait été appliqué**. Audit SEO local équivalent : **21/30 (V1) → 31/31 (V2)**. Recette manuelle ci-dessous |
-| **PageSpeed Insights** | **Non mesuré en ligne** — API `pagespeedonline/v5` : HTTP 429, quota 0 sans clé API personnelle | B.9 (polices locales + `font-display: swap` + preload, JS allégé, image de partage compressée, `.nojekyll`) | **Non mesuré sur `pagespeed.web.dev`** (UI interactive, non automatisable ; l'API est bloquée par quota). Mesures **réelles** obtenues avec **Lighthouse 13.5.0**, moteur identique à PSI : **mobile 100/100/100/100**, **desktop 100/100/100/100** (FCP 1,2 s · LCP 1,7 s · TBT 0 ms · CLS 0,001) |
+| **W3C Nu — `CV_SLAM.html`** | 6 erreurs | 0 erreur | **0 message** (revalidation le 16/12/2026) |
+| **W3C Nu — `index.html`** | absent | 0 erreur | **0 message** (revalidation le 16/12/2026) |
+| **W3C CSS Jigsaw (`css3svg`)** | non applicable | — | **6 erreurs / 43 avertissements**, tous attribuables au profil obsolète du validateur (détail ci-dessous) |
+| **Lighthouse local (URL publique)** | 99 / 92 / 96 / 100 | 100 / 100 / 100 / 100 | **Accessibilité 100 · Bonnes pratiques 100 · SEO 100, 0 échec** |
+| **Outiref (interface web)** | non mesuré | non mesuré | **Audit réalisé** le 16/12/2026 à 13:10:33 : Titre **5/5**, Meta description **4/5** (**9/10 étoiles** au total) ; structure Hn conforme |
+| **PageSpeed Insights (interface web)** | non mesuré | non mesuré | **100 / 100 / 100 / 100 sur mobile ET desktop** (rapport du 16/12/2026 13:08:37) |
+| **GitHub Pages** | non publié | publié | Build `built` sur `259e7e1`, redirection racine 200, 7 ressources testées en HTTP 200 |
 
-### Détail des mesures Lighthouse (conditions réelles)
+### Détail W3C CSS — 6 erreurs « faux positifs »
 
-| Mesure | V1 mobile | V1 desktop | V2 mobile | V2 desktop |
-|---|---|---|---|---|
-| Performance | 99 | 100 | **100** | **100** |
-| Accessibilité | 92 | 92 | **100** | **100** |
-| Bonnes pratiques | 96 | 96 | **100** | **100** |
-| SEO | 100 | 100 | **100** | **100** |
-| FCP | 1,6 s | 1,5 s | 1,2 s | 1,2 s |
-| LCP | 1,6 s | 1,5 s | 1,7 s | 1,7 s |
-| TBT | 0 ms | 0 ms | 0 ms | 0 ms |
-| CLS | 0 | 0 | 0,001 | 0,001 |
-| Poids total | 108 KiB | 108 KiB | 111 KiB | 111 KiB |
+Le validateur Jigsaw utilise le profil `css3svg`, antérieur à CSS Color/UI modernes. Il signale :
 
-*Conditions : Lighthouse 13.5.0, Chrome 155 headless, presets officiels `mobile` et
-`desktop`, site servi en local (`http.server`) — **mesures de laboratoire (lab)**,
-sans données de terrain (field data) qui n'existent que pour une URL publique
-réellement visitée.*
+| Ligne | Propriété | Valeur | Pourquoi ce n'est pas une erreur réelle |
+|---|---|---|---|
+| 88 | `clip-path` | `inset(50%)` | Standard CSS Shapes/Masking, pris en charge par les navigateurs modernes |
+| 101, 111, 125, 543 | `pointer-events` | `none` | Propriété SVG/UI standard, utilisée pour rendre les décorations non interactives |
+| 156 | `mask-image` | `linear-gradient(...)` | Standard CSS Masking, utilisé pour fondre le dégradé de grille |
 
-> Note : le poids total passe de 108 à 111 KiB, mais la page elle-même est plus
-> légère : les polices (82 Ko) étaient auparavant téléchargées depuis Google Fonts
-> **en plus** du reste ; elles sont désormais servies par le dépôt, sans requête
-> tierce.
+Les 43 avertissements sont des extensions `-webkit-*` et l'usage de variables CSS non vérifiables statiquement par ce vieux profile. Aucune correction aveugle n'a été appliquée : ces propriétés sont valides et testées en navigateur (Lighthouse/PSI 100). Les déclarations réellement non standard (`text-stroke`, `paint-order`) ont, elles, été supprimées.
 
-### Recette manuelle Outiref (l'outil refuse l'automatisation)
+### Détail Outiref (audit public)
 
-1. Ouvrir <https://www.outiref.fr/>.
-2. Choisir le protocole `https://`, saisir l'URL publique
-   `https://aymeric698.github.io/cv/` puis **Valider** (le reCAPTCHA invisible
-   s'exécute automatiquement ; si un challenge s'affiche, le compléter à la main).
-3. Lire le score global et les catégories (balises, contenu, liens, technique).
-4. Contrôles à vérifier dans le rapport :
-   - `<title>` unique et ≤ 70 caractères → *« Aymeric Bertin-Mourot — CV en ligne · Étudiant BTS SIO option SISR »* (66) ;
-   - meta description 70-160 caractères → 158 ;
-   - `lang="fr"` sur `<html>` → conforme ;
-   - `viewport` mobile → conforme ;
-   - un seul `<h1>` → conforme ;
-   - hiérarchie `h1 > h2 > h3` sans saut → conforme ;
-   - `canonical` présente → conforme ;
-   - `robots.txt` + `sitemap.xml` accessibles → conformes ;
-   - liens internes et images sans erreur 404 → conformes (vérifié : 9 ressources
-     testées en HTTP sur l'URL publique, toutes en 200).
-5. Recommencer l'étape 3 sur l'URL racine `https://aymeric698.github.io/cv/` pour
-   vérifier la redirection vers `CV_SLAM.html`.
+- URL auditée : `https://aymeric698.github.io/cv/CV_SLAM.html` — **HTTP 200**, HTTP/2, `content-length: 28974`.
+- **Structure Hn relevée :** `h1` *Aymeric Bertin-Mourot* ; `h2` Profil, Formation, Expérience professionnelle, Compétences, Langues, Centres d'intérêt ; `h3` sous Formation, Expérience, Compétences et Centres d'intérêt. Un seul `h1`, hiérarchie sans saut.
+- Titre : 67 caractères / 12 mots, 569 px → « bonne longueur » ; **5 étoiles**.
+- Meta description : 158 caractères / 23 mots → **4 étoiles** (Outiref suggère 200–300 signes, ce qui contredirait la consigne de concision et la description existante conservée).
+- Autres contrôles : `meta robots` `index, follow, max-image-preview:large`, canonical vers l'URL publique, 11 liens (9 internes, 2 externes), pas de `hreflang`, pas de meta `keywords` (sans pénalité, Outiref rappelant son intérêt quasi nul), « aucune image dans la page » car le décor est en CSS/SVG et l'image Open Graph n'est pas une `<img>` visible.
+- Remarque Outiref : l'URL `CV_SLAM.html` contient un tiret bas, déconseillé pour les séparateurs de mots. Le nom de fichier est conservé volontairement : c'est celui exigé par le sujet et déjà lié par les ancres existantes.
+- **Important :** les tentatives d'automatisation API avaient échoué (reCAPTCHA v3) ; l'audit a finalement été obtenu en pilotant l'interface web dans un navigateur, avec la case « ne pas mémoriser cet audit » cochée. Aucune réécriture manuelle du score n'a été faite.
 
-### Recette manuelle PageSpeed Insights (après publication)
+### Détail PageSpeed Insights (interface web officielle)
 
-1. Ouvrir <https://pagespeed.web.dev/>.
-2. Coller `https://aymeric698.github.io/cv/CV_SLAM.html`, choisir **Mobile**,
-   lancer l'analyse, puis répéter en **Desktop**.
-3. Comparer les 4 scores aux valeurs Lighthouse mesurées ci-dessus (100 partout) ;
-   les écarts éventuels viennent des données de terrain (visiteurs réels) et de la
-   latence réseau du serveur de test.
-4. Contrôler dans l'onglet *Diagnostics* : absence de « Eliminate render-blocking
-   resources », absence de « Reduce unused CSS », absence d'erreur de console, et
-   présence du `favicon`.
+L'API publique `pagespeedonline/v5` renvoie **HTTP 429** (quota épuisé) sans clé personnelle ; l'interface `pagespeed.web.dev` a donc été utilisée directement dans le navigateur.
+
+| Mesure | Mobile (Moto G Power, 4G lente) | Desktop (émulation ordinateur) |
+|---|---:|---:|
+| Performances | **100** | **100** |
+| Accessibilité | **100** | **100** |
+| Bonnes pratiques | **100** | **100** |
+| SEO | **100** | **100** |
+| First Contentful Paint | 0,9 s | 0,2 s |
+| Largest Contentful Paint | 0,9 s | 0,2 s |
+| Total Blocking Time | 0 ms | 0 ms |
+| Cumulative Layout Shift | 0 | 0 |
+| Speed Index | 1,0 s | 0,4 s |
+| Navigation agentique | 2/2 | 2/2 |
+
+Conditions : Lighthouse 13.8.0, HeadlessChromium 158.0.8127.107, rapport du 16 décembre 2026 13:08 UTC+1, consultation d'une seule page. Il n'y a **aucune donnée de terrain** (« Aucune donnée » affiché par PSI) : ces valeurs sont des mesures de laboratoire, pas des statistiques de visiteurs réels. L'onglet mobile signale encore deux pistes d'optimisation non bloquantes (« Requêtes de blocage du rendu : 120 ms », « Mise en cache : 86 Kio ») malgré le score maximal.
+
+### Contrôles de publication
+
+- `https://aymeric698.github.io/cv/` → **HTTP 200**, redirection côté client vers `CV_SLAM.html`.
+- Dernier build Pages via API GitHub : `status: built`, `commit: 259e7e1…`, `error: null`.
+- Ressources vérifiées en HTTP 200 : `assets/css/styles.css`, `assets/js/main.js`, `assets/img/favicon.svg`, `assets/img/og-image.jpg`, `assets/fonts/inter-latin.woff2`, `robots.txt`, `sitemap.xml`.
 
 ---
 
-## D. Auto-évaluation finale
+## D. Auto-évaluation finale chiffrée
 
-### HTML — **bon**
+### Grille pédagogique `prompt.md` (C1–C11)
 
-Sémantique HTML5 correcte et hiérarchisée (`header` → `nav` → `main` → `section` →
-`aside` → `footer`), 0 erreur au validateur W3C, un seul `h1`, `aria-labelledby`
-systématique, listes sémantiques (`ol`/`ul`/`dl`), dates en `<time>` exploitables.
-Point d'attention : `index.html` est une page de redirection (imposant pour une
-URL de dépôt à la racine) — si un jour l'URL doit rester « propre », il faudra
-inverser les rôles (`index.html` = CV, `CV_SLAM.html` = copie), ce qui dupliquerait
-le code.
+> **Précision de calcul :** la formule littérale du `prompt.md` (`Σ(score×coef)/Σcoef × 20`) donnerait 80/20 pour des scores max à 4. J'utilise donc l'interprétation cohérente avec une note sur 20 : `Σ(score×coef)/(4×Σcoef) × 20`, soit la moyenne pondérée ramenée sur 20. Les scores sont des auto-évaluations argumentées, pas une décision du correcteur.
 
-### Responsive — **bon**
+| N° | Critère | Score /4 | Coef | Pondéré | Justification |
+|---|---|---:|---:|---:|---|
+| C1 | Contenu du CV | 3 | 10 | 30 | Contenu intégral et clair, mais pas de résultats chiffrés inventés : profil d'étudiant débutant, informations exactes seulement |
+| C2 | HTML sémantique | 4 | 10 | 40 | 0 erreur W3C, `h1` unique, 6 `h2`, 13 `h3`, landmarks et ancres explicites |
+| C3 | Responsive & mise en page | 4 | 15 | 60 | Ruptures 700/1020 px, grilles, sticky, aucun débordement horizontal |
+| C4 | UX & accessibilité | 4 | 15 | 60 | Lighthouse accessibilité 100, contraste corrigé, focus, clavier, reduced-motion, cibles tactiles |
+| C5 | SEO minimum | 4 | 10 | 40 | Outiref Hn conforme, 9/10 étoiles, title/description/canonical/OG/robots/sitemap présents |
+| C6 | Performance | 3 | 10 | 30 | PSI 100/100 partout, JS minimal et polices locales ; deux suggestions d'optimisation restent en mobile |
+| C7 | Validation & corrections | 4 | 10 | 40 | W3C HTML 0, CSS faux positifs documentés, Outiref et PSI réellement exécutés, journal V1→V3 détaillé |
+| C8 | Publication Pages | 4 | 5 | 20 | Build `built`, URL publique 200, ressources 200, itérations après publication |
+| C9 | Auto-évaluation documentée | 4 | 5 | 20 | Résultats, analyse des causes, corrections et limites explicitées dans ce fichier |
+| C10 | Confidentialité | 4 | 5 | 20 | Aucun téléphone, e-mail ou adresse ; contact par le seul profil GitHub autorisé |
+| C11 | Qualité du dépôt | 4 | 5 | 20 | Arborescence claire, commits en français et poussés sans force, README et ignore cohérents |
+| **Total** |  |  | **100** | **380** | **380 / 400 × 20 = 19,0 / 20 (estimation)** |
 
-Trois largeurs mesurées objectivement (390 / 820 / 1440 px) : aucun débordement
-horizontal, aucune police sous 12 px, toutes les cibles tactiles ≥ 24 px, sommaire
-adapté (barre défilante sur mobile, colonne fixe sur ordinateur). Reste à vérifier
-en conditions réelles sur une plage d'appareils plus large (iPad, petits Android).
+**Estimation prudente : 18–19 / 20**, largement au-dessus de l'objectif ≥ 15/20. La réserve porte uniquement sur C1 (pas de métriques métier inventées) et C6 (deux audits PSI secondaires), et sur le fait que l'auto-évaluation ne remplace pas la notation du professeur.
 
-### Accessibilité — **bon (100/100 en Lighthouse)**
+### Grille du classeur `eval_notes_cv_modele.xlsx` (lecture directe)
 
-Contraste conforme (le bouton d'accueil est passé de 3,95:1 à 4,97:1), focus visible,
-navigation clavier complète, lien d'évitement, `prefers-reduced-motion` respecté,
-`aria-current` sur la section active, information jamais portée par la seule couleur.
-La validation n'inclut pas de test avec lecteur d'écran réel (NVDA / VoiceOver) :
-c'est le contrôle restant le plus utile.
+Le fichier officiel est un tableau de classe de 20 lignes. La ligne 1 contient les poids suivants, directement extraits du classeur :
 
-### SEO — **bon**
+| Indicateur (colonne) | Poids |
+|---|---:|
+| Disponibilité GitHub (G) | 1 |
+| Responsive (H) | 5 |
+| Validateur W3C (I) | 5 |
+| UX (J) | 2 |
+| Outiref structure H1–H6 (K) | 5 |
+| PageSpeed (L) | 5 |
+| **Total (E1)** | **23** |
 
-Titre, description, canonical, Open Graph, Twitter Card, `theme-color`, JSON-LD
-`Person`, `robots.txt`, `sitemap.xml`, favicon, hiérarchie des titres, `lang`,
-`viewport` : tous présents et valides (31/31 au contrôle local). Réserve explicite :
-les URL absolues (`canonical`, `og:url`, `og:image`, `robots.txt`, `sitemap.xml`)
-renvoient vers `https://aymeric698.github.io/cv/` — **elles doivent être mises à jour
-si le nom du dépôt GitHub retenu est différent de `cv`**. Aucun classement dans les
-résultats de recherche n'est garanti ni promis.
+La colonne F (« respect des délais ») sert de multiplicateur ; la formule de la cellule E3 est :
+`=F3*(G3*G$1+H3*H$1+I3*I$1+J3*J$1+K3*K$1+L3*L$1)/E$1*(20)`.
 
-### Performances — **bon**
+Avec chaque indicateur mesurable marqué comme satisfait (1), la formule donne `F × 20`. Je ne peux pas évaluer `F` (respect des délais) moi-même ; cette lecture est explicitement documentée pour ne pas inventer de coefficients. Les valeurs des autres lignes du classeur sont vides dans le modèle fourni.
 
-Lighthouse 100 en mobile et en desktop, TBT 0 ms, CLS ≈ 0, poids total 285 Ko (dont
-172 Ko → 43 Ko d'image de partage, 82 Ko de polices, 18 Ko de CSS). La page
-affichée ne pèse que ~111 KiB, sans requête tierce. Aucun outil de build, aucun
-framework, aucun script superflu.
+### Appréciation par critère
 
-### Préservation du style et du contenu — **excellente**
+- **Contenu — bon.** Toutes les informations de `CV.md` sont présentes, sans invention ni suppression. La forme est scannable (profil, formation, stages, compétences, langues, centres d'intérêt). Limite assumée : pas de « réalisations chiffrées » ajoutées, car aucune donnée chiffrée n'existe dans la source.
+- **HTML — excellent.** Validation Nu à 0 message sur les deux pages, sémantique explicite, ancres stables, listes adaptées.
+- **Responsive — excellent.** Trois largeurs contrôlées, aucune rupture du document, décor purement décoratif hors flux.
+- **Accessibilité — excellent (100/100).** Le défaut réel de contraste trouvé par Lighthouse a été corrigé et remesuré. Reste à faire : un test avec lecteur d'écran réel (NVDA/VoiceOver), non réalisé ici.
+- **SEO — excellent.** Outiref confirme la structure Hn et la qualité du titre ; titre, métadonnées, canonical, robots et sitemap pointent vers l'URL publique définitive. Aucune promesse de classement n'est faite.
+- **Performance — très bon.** 100/100/100/100 sur PSI mobile et desktop, FCP/LCP ≤ 0,9 s sur réseau 4G lente émulé, TBT 0 ms, CLS 0. Les polices sont locales et le JavaScript progressif.
+- **Préservation de l'identité — excellente.** Feux de départ, damier, rouge `#E10600`, ambre `#FFB400`, n°42, typographies Titillium Web/Inter, télémétrie et tracé de circuit sont conservés et renforcés.
+- **Dépôt — bon.** Deux commits clairs poussés (`6e479dd`, `259e7e1`), plus celui de cette documentation ; snapshot de référence archivé hors Git ; aucun force-push, aucun secret.
 
-Contrôle automatisé : **45/45 éléments de contenu de la V1 retrouvés à l'identique**
-dans la V2 (identité, coordonnées, libellés de rubriques, profil intégral,
-formations, stages, dates, puces de compétences, langues, centres d'intérêt, pied
-de page). Couleurs, polices, ambiance « course », feux de départ, damier de piste et
-numéro 42 sont conservés. Écarts assumés et documentés : virgule remplacée par un
-tiret cadratin entre organisme et ville (« CFAI LDA, Saint-Étienne » →
-« CFAI LDA — Saint-Étienne »), libellé du bouton d'accueil recentré sur
-« Accéder au CV » avec la mention « Feux éteints — le CV est ouvert », et emoji 🏁 de
-la chronologie remplacé par une pastille damier en CSS (même motif, rendu plus net).
-Aucune information n'a été inventée, supprimée ou déformée.
+### Limites et contrôles restants
 
-### Difficultés rencontrées
+1. **Lecteur d'écran réel** (NVDA/VoiceOver) : non testé. Lighthouse 100, mais cela ne remplace pas une lecture humaine.
+2. **Données de terrain PageSpeed** : absentes, car l'URL n'a pas encore de trafic réel ; seules des mesures de laboratoire sont disponibles.
+3. **GTmetrix / variété d'appareils** : non exécutés ; iPad, Firefox mobile et mode sombre système restent à vérifier manuellement.
+4. **Validateurs** : le CSS Jigsaw signale 6 faux positifs liés à son profile obsolète ; W3C Nu, lui, est à 0 sur le HTML.
+5. **Meta keywords absente** : choix assumé, Outiref rappelant qu'elle n'a plus d'impact réel.
+6. **Nom de fichier `CV_SLAM.html`** :conservé malgré la remarque Outiref sur le tiret bas, car imposé par le sujet et compatible avec les liens existants.
 
-1. **Outiref non automatisable** (reCAPTCHA v3) → un audit SEO local équivalent a été
-   écrit et exécuté sur V1 et V2 ; la recette manuelle est fournie.
-2. **API PageSpeed Insights à quota nul** sans clé API personnelle → mesures
-   réalisées avec Lighthouse 13.5.0, moteur identique, en conditions de laboratoire
-   clairement précisées (les scores PSI « de terrain » ne sont possibles qu'après
-   publication, sur l'URL publique).
-3. **Réécriture PowerShell avec `Get-Content`/`Set-Content`** → a corrompu les
-   caractères UTF-8 (mojibake) sur un fichier déjà validé ; le fichier a été
-   réécrit proprement et revalidé (0 erreur W3C). À retenir : toujours employer un
-   encodage UTF-8 explicite, sans BOM.
-4. **`font-display` oublié dans la première version de la feuille de style** →
-   TBT de 300 ms détecté par Lighthouse et corrigé (`font-display: swap`), score de
-   performance repassé à 100.
+### Difficultés rencontrées et leçons
 
-### Améliorations encore possibles (objectifs non atteints)
+1. **Outiref** : l'API automatisée reste protégée par reCAPTCHA v3 ; la mesure n'a pu être obtenue qu'en pilotant l'interface web. Un audit local équivalent avait été écrit pour les versions précédentes.
+2. **PageSpeed Insights** : l'API sans clé renvoie HTTP 429 ; l'interface web a permis d'obtenir les scores officiels, après avoir accepté la relance vers l'URL mise à jour (`CV_SLAM.html`) signalée comme redirection côté client.
+3. **Encodage UTF-8** : une réécriture PowerShell via `Get-Content`/`Set-Content` avait corrompu les accents en `?` ; le fichier a été réécrit proprement et revalidé. Règle retenue : toujours encodage UTF-8 explicite, sans BOM, et vérification par échappements Unicode plutôt que par la console.
+4. **Lighthouse local en `file://`** : SEO affichait 80 et signalait un `robots.txt` introuvable ; ce résultat était un artefact du protocole local. Sur l'URL publique, le même audit donne SEO 100 / 0 échec.
+5. **Contraste du pied de page** : défaut réel détecté à 3,9:1, corrigé en 6,6:1 puis remesuré — exemple concret de correction issue d'un validateur et non d'un simple contrôle visuel.
 
-- Tester la lecture d'écran et la navigation clavier sur un vrai NVDA/VoiceOver.
-- Vérifier le rendu sur une plus grande variété d'appareils réels (iPad, Firefox
-  mobile, mode sombre système).
-- Proposer un second thème clair (imprimable/copie sur fond blanc) si le CV est
-  destiné à être intégré dans un ATS qui Capture mal les fonds sombres.
-- Mettre à jour les URL absolues dès que le nom du dépôt GitHub est confirmé.
-- Rejouer Outiref et PageSpeed Insights depuis l'interface web une fois le site
-  en ligne, et reporter les scores officiels dans la section C.
-- Enrichir le CV au fil du temps (projets personnels, certifications) — hors
-  périmètre de la présente refonte, qui s'est limitée à la mise en forme.
+---
+
+## Conclusion
+
+La version finale publiée est une page statique F1 complète, sans dépendance externe, qui conserve l'intégralité du contenu initial tout en satisfaisant les validations demandées : **W3C HTML 0 erreur**, **Outiref structure H1–H6 conforme (9/10 étoiles)**, **PageSpeed Insights 100/100/100/100 sur mobile et desktop**, **GitHub Pages opérationnel**, **AUTO_EVALUATION documentée**. L'estimation chiffrée est de **19/20 (fourchette prudente 18–19)** sur la grille `prompt.md`, et tous les indicateurs mesurables du classeur du professeur sont satisfaits. Objectif ≥ 15/20 atteint, sous réserve de la notation définitive du correcteur et des quelques contrôles humains listés ci-dessus.

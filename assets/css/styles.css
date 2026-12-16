@@ -16,6 +16,8 @@
    13. Responsive
    14. Impression
    15. Mouvement reduit / contraste
+   16. Complements
+   17. Identite paddock
    ========================================================================== */
 
 /* 1. Polices auto-hebergees */
@@ -910,3 +912,169 @@ body::after {
 .profile-card--main { border-left-color: var(--accent); }
 footer .footer__brand-mark { color: #ff625a; font-family: var(--display); font-weight: 900; margin-right: 0.4rem; }
 footer .footer__brand-block { min-width: 0; }
+
+
+/* ==========================================================================
+   17. Identite paddock — ambiance GP (etape 1 : fond, hero, navigation)
+   ========================================================================== */
+:root {
+  --kerb-light: #f2f3f2;
+  --pit-line: rgba(243, 244, 242, 0.16);
+}
+
+/* Fond : mur de stands a gauche, kerb en bas, trace de circuit animee */
+.bg-decor::before {
+  content: "";
+  position: absolute; top: 0; right: auto; bottom: 0; left: 0;
+  width: 34vw; max-width: 420px;
+  background:
+    repeating-linear-gradient(90deg, rgba(243,244,242,0.018) 0 2px, transparent 2px 76px),
+    linear-gradient(90deg, rgba(225,6,0,0.07), transparent 82%);
+}
+.bg-decor::after {
+  content: "";
+  position: absolute; right: 0; bottom: 0; left: 0; height: 3px;
+  background: repeating-linear-gradient(90deg, var(--accent) 0 26px, var(--kerb-light) 26px 52px);
+  opacity: 0.22;
+}
+.bg-decor__track path:nth-child(2) { animation: track-flow 16s linear infinite; }
+@keyframes track-flow { to { stroke-dashoffset: -64; } }
+
+/* Hero : write de piste plus fourni, enseigne pilot light, sheen sur les boutons */
+.hero::before {
+  background:
+    repeating-linear-gradient(105deg, transparent 0 62px, var(--pit-line) 62px 64px, transparent 64px 132px),
+    linear-gradient(180deg, transparent, rgba(225,6,0,0.45) 28%, rgba(225,6,0,0.45) 72%, transparent);
+  opacity: 0.55;
+}
+.hero__eyebrow {
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05), 0 0 26px rgba(225,6,0,0.14);
+}
+.hero__eyebrow::before { animation: beacon 2.6s ease-in-out infinite; }
+.lights {
+  border-color: #4a4b50;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.09), 0 12px 26px rgba(0,0,0,0.55);
+}
+.lights span { box-shadow: 0 0 20px 5px rgba(225,6,0,0.7), inset 0 -2px 4px rgba(0,0,0,0.4); }
+.hero__telemetry {
+  border-top: 2px solid var(--accent);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.telemetry__item + .telemetry__item {
+  border-left: 1px solid rgba(255,255,255,0.09);
+  padding-left: 1.2rem;
+}
+.telemetry__item--status .telemetry__value { animation: status-pulse 2.8s ease-in-out infinite; }
+.cta { overflow: hidden; }
+.cta::after {
+  content: "";
+  position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+  background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,0.22) 50%, transparent 58%);
+  transform: translateX(-120%);
+  transition: transform 0.55s ease;
+  pointer-events: none;
+}
+.cta:hover::after, .cta:focus-visible::after { transform: translateX(120%); }
+@keyframes beacon {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(225,6,0,0); }
+  50% { box-shadow: 0 0 0 6px rgba(225,6,0,0.12), 0 0 16px var(--accent); }
+}
+@keyframes status-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.62; }
+}
+
+/* Sidebar : laissez-passer paddock et panneau de stand */
+.sidebar {
+  background-image:
+    repeating-linear-gradient(90deg, rgba(225,6,0,0.055) 0 2px, transparent 2px 10px),
+    linear-gradient(180deg, rgba(26,27,32,0.96), rgba(18,19,23,0.96));
+}
+.sidebar::before {
+  content: "";
+  position: absolute; top: 0; right: 0; left: 0; height: 4px;
+  background: repeating-linear-gradient(135deg, var(--accent) 0 11px, var(--kerb-light) 11px 22px);
+  opacity: 0.72;
+}
+.car-number {
+  display: inline-flex; align-items: baseline;
+  padding: 0.05rem 0.5rem;
+  border: 1px solid rgba(225,6,0,0.4);
+  background: rgba(225,6,0,0.07);
+}
+.toc a { position: relative; overflow: hidden; }
+.toc a::before {
+  content: "";
+  position: absolute; top: 0; bottom: 0; left: 0; width: 3px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transition: transform 0.2s ease;
+}
+.toc a:hover::before, .toc a:focus-visible::before,
+.toc a[aria-current="location"]::before { transform: scaleY(1); }
+.toc a::after {
+  content: "";
+  position: absolute; top: 50%; right: 0.55rem;
+  width: 5px; height: 5px; margin-top: -2.5px;
+  background: var(--accent-2); opacity: 0.35;
+  transform: rotate(45deg);
+}
+.toc a[aria-current="location"]::after {
+  background: var(--accent); opacity: 1;
+  box-shadow: 0 0 8px var(--accent);
+}
+.contact-card { position: relative; }
+.contact-card::before {
+  content: "";
+  position: absolute; top: 0.95rem; left: 0;
+  width: 38px; height: 1px;
+  background: var(--accent);
+}
+
+/* Sections : kerb de debut de secteur et repere de virage */
+.section { padding-top: 1.7rem; }
+.section::before {
+  content: "";
+  position: absolute; top: 0; right: 0; left: 0; height: 5px;
+  background: repeating-linear-gradient(135deg, rgba(225,6,0,0.72) 0 12px, rgba(243,244,242,0.7) 12px 24px);
+  opacity: 0.33;
+}
+.section::after {
+  content: "";
+  position: absolute; top: 5px; left: 0;
+  width: 52px; height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+}
+.section__header { position: relative; }
+.section__num { display: inline-flex; align-items: center; gap: 0.5rem; }
+.section__num::before {
+  content: ""; width: 20px; height: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(225,6,0,0.45);
+}
+.section h2::after {
+  width: 170px;
+  background: linear-gradient(90deg, var(--accent) 0 65%, var(--accent-2) 65% 100%);
+}
+.section__subtitle { position: relative; padding-left: 0.9rem; }
+.section__subtitle::before {
+  content: "";
+  position: absolute; left: 0; top: 0.72em;
+  width: 5px; height: 5px;
+  border: 1px solid var(--accent);
+  transform: rotate(45deg);
+}
+
+@media (max-width: 699px) {
+  .section { padding-top: 1.35rem; }
+  .section::before { height: 4px; }
+  .toc a::after { display: none; }
+  .bg-decor::before { width: 55vw; }
+}
+
+@media print {
+  .bg-decor::before, .bg-decor::after,
+  .sidebar::before, .toc a::before, .toc a::after,
+  .contact-card::before, .cta::after,
+  .section::before, .section::after { display: none !important; }
+}

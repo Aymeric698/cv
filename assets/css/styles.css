@@ -1230,3 +1230,69 @@ footer .footer__brand-mark {
   .interest-card::before, .status-live::before { display: none !important; }
   .level-bar__fill { width: var(--level, 55%) !important; }
 }
+
+
+/* ==========================================================================
+   18. Materiel F1 decoratif (ajout V5 — ajouts uniquement, aucun element existant modifie)
+   ========================================================================== */
+.f1-part {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  color: #d7d8d2;
+  filter: drop-shadow(0 10px 24px rgba(0,0,0,0.45));
+}
+.f1-part--wheel {
+  top: 7vh;
+  left: clamp(-70px, -2vw, 10px);
+  width: clamp(140px, 16vw, 240px);
+  opacity: 0.2;
+  transform: rotate(-12deg);
+}
+.f1-part--tire {
+  top: 46vh;
+  right: clamp(-90px, -3vw, -10px);
+  width: clamp(170px, 20vw, 300px);
+  opacity: 0.16;
+}
+.f1-part--wing {
+  bottom: 7vh;
+  left: 50%;
+  width: clamp(220px, 34vw, 520px);
+  opacity: 0.13;
+  transform: translateX(-50%);
+}
+.f1-part--brake {
+  top: 68vh;
+  left: clamp(-20px, 2vw, 40px);
+  width: clamp(90px, 10vw, 150px);
+  opacity: 0.16;
+  transform: rotate(8deg);
+}
+.f1-part--helmet {
+  top: 18vh;
+  right: clamp(-10px, 3vw, 60px);
+  width: clamp(90px, 9vw, 150px);
+  opacity: 0.14;
+  transform: rotate(8deg);
+}
+
+@media (max-width: 699px) {
+  .f1-part--wing,
+  .f1-part--brake,
+  .f1-part--helmet { display: none; }
+  .f1-part--wheel { width: 120px; top: 4vh; left: -42px; opacity: 0.12; }
+  .f1-part--tire { width: 150px; top: 58vh; right: -58px; opacity: 0.1; }
+}
+
+@media (min-width: 700px) and (max-width: 1019px) {
+  .f1-part--wing { width: min(380px, 52vw); opacity: 0.1; }
+  .f1-part--helmet { display: none; }
+  .f1-part--brake { left: -10px; opacity: 0.12; }
+}
+
+@media print {
+  .f1-part { display: none !important; }
+}
+
+

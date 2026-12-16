@@ -129,31 +129,31 @@ Polices auto-hébergées en `woff2` (82 Ko au total), `font-display: swap`, JS u
 
 ## C. Résultats des validations (mesures réelles)
 
-| Outil | V1 | V2 | **V3 finale (16/12/2026)** |
-|---|---|---|---|
-| **W3C Nu — `CV_SLAM.html`** | 6 erreurs | 0 erreur | **0 message** (revalidation le 16/12/2026) |
-| **W3C Nu — `index.html`** | absent | 0 erreur | **0 message** (revalidation le 16/12/2026) |
-| **W3C CSS Jigsaw (`css3svg`)** | non applicable | — | **6 erreurs / 43 avertissements**, tous attribuables au profil obsolète du validateur (détail ci-dessous) |
-| **Lighthouse local (URL publique)** | 99 / 92 / 96 / 100 | 100 / 100 / 100 / 100 | **Accessibilité 100 · Bonnes pratiques 100 · SEO 100, 0 échec** |
-| **Outiref (interface web)** | non mesuré | non mesuré | **Audit réalisé** le 16/12/2026 à 13:10:33 : Titre **5/5**, Meta description **4/5** (**9/10 étoiles** au total) ; structure Hn conforme |
-| **PageSpeed Insights (interface web)** | non mesuré | non mesuré | **100 / 100 / 100 / 100 sur mobile ET desktop** (rapport du 16/12/2026 13:08:37) |
-| **GitHub Pages** | non publié | publié | Build `built` sur `259e7e1`, redirection racine 200, 7 ressources testées en HTTP 200 |
+| Outil | V1 | V2 | V3 | **V4 finale (16/12/2026)** |
+|---|---|---|---|---|
+| **W3C Nu — `CV_SLAM.html`** | 6 erreurs | 0 erreur | 0 message | **0 message** (revalidation le 16/12/2026) |
+| **W3C Nu — `index.html`** | absent | 0 erreur | 0 message | **0 message** (revalidation le 16/12/2026) |
+| **W3C CSS Jigsaw (`css3svg`)** | non applicable | — | 6 erreurs / 43 avertissements | **12 erreurs / 43 avertissements**, tous attribuables au profil obsolète du validateur (détail ci-dessous) |
+| **Lighthouse local (URL publique)** | 99 / 92 / 96 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100, 0 échec | **Accessibilité 100 · Bonnes pratiques 100 · SEO 100, 0 échec** |
+| **Outiref (interface web)** | non mesuré | non mesuré | 13:10:33, Titre 5/5, Meta 4/5 | **Audit réalisé le 16/12/2026 à 13:55:05 : Titre 5/5, Meta description 4/5 (9/10 étoiles), structure Hn conforme** |
+| **PageSpeed Insights (interface web)** | non mesuré | non mesuré | 13:08:37, 100/100/100/100 | **100 / 100 / 100 / 100 sur mobile ET desktop** (rapport du 16/12/2026 14:04:52) ; diagnostic « animations non composées » supprimé |
+| **GitHub Pages** | non publié | publié | Build `built` sur `259e7e1` | **Build `built` sur `2e92e69`, `error: null`** (14:04 local), redirection racine 200, ressources en HTTP 200 |
 
-### Détail W3C CSS — 6 erreurs « faux positifs »
+### Détail W3C CSS — 12 erreurs « faux positifs »
 
 Le validateur Jigsaw utilise le profil `css3svg`, antérieur à CSS Color/UI modernes. Il signale :
 
 | Ligne | Propriété | Valeur | Pourquoi ce n'est pas une erreur réelle |
 |---|---|---|---|
-| 88 | `clip-path` | `inset(50%)` | Standard CSS Shapes/Masking, pris en charge par les navigateurs modernes |
-| 101, 111, 125, 543 | `pointer-events` | `none` | Propriété SVG/UI standard, utilisée pour rendre les décorations non interactives |
-| 156 | `mask-image` | `linear-gradient(...)` | Standard CSS Masking, utilisé pour fondre le dégradé de grille |
+| 90 | `clip-path` | `inset(50%)` | Standard CSS Shapes/Masking, pris en charge par les navigateurs modernes |
+| 103, 113, 127, 552, 982, 1101, 1137, 1159, 1180, 1187 | `pointer-events` | `none` | Propriété SVG/UI standard, utilisée pour rendre les décorations non interactives |
+| 158 | `mask-image` | `linear-gradient(...)` | Standard CSS Masking, utilisé pour fondre le dégradé de grille |
 
-Les 43 avertissements sont des extensions `-webkit-*` et l'usage de variables CSS non vérifiables statiquement par ce vieux profile. Aucune correction aveugle n'a été appliquée : ces propriétés sont valides et testées en navigateur (Lighthouse/PSI 100). Les déclarations réellement non standard (`text-stroke`, `paint-order`) ont, elles, été supprimées.
+Les 43 avertissements sont des extensions `-webkit-*` et l'usage de variables CSS non vérifiables statiquement par ce vieux profile. Aucune correction aveugle n'a été appliquée : ces propriétés sont valides et testées en navigateur (Lighthouse/PSI 100). L'erreur `stroke-dashoffset` présente en V4 intermédiaire a disparu après conversion de l'animation du tracé en `opacity`. Les déclarations réellement non standard (`text-stroke`, `paint-order`) ont, elles, été supprimées.
 
 ### Détail Outiref (audit public)
 
-- URL auditée : `https://aymeric698.github.io/cv/CV_SLAM.html` — **HTTP 200**, HTTP/2, `content-length: 28974`.
+- URL auditée : `https://aymeric698.github.io/cv/CV_SLAM.html` — **HTTP 200**, HTTP/2, `content-length: 28974`. Audit final V4 du 16/12/2026 à 13:55:05, sur un HTML identique à celui de V3 (hash inchangé `b1b16755…`).
 - **Structure Hn relevée :** `h1` *Aymeric Bertin-Mourot* ; `h2` Profil, Formation, Expérience professionnelle, Compétences, Langues, Centres d'intérêt ; `h3` sous Formation, Expérience, Compétences et Centres d'intérêt. Un seul `h1`, hiérarchie sans saut.
 - Titre : 67 caractères / 12 mots, 569 px → « bonne longueur » ; **5 étoiles**.
 - Meta description : 158 caractères / 23 mots → **4 étoiles** (Outiref suggère 200–300 signes, ce qui contredirait la consigne de concision et la description existante conservée).
@@ -171,19 +171,19 @@ L'API publique `pagespeedonline/v5` renvoie **HTTP 429** (quota épuisé) sans c
 | Accessibilité | **100** | **100** |
 | Bonnes pratiques | **100** | **100** |
 | SEO | **100** | **100** |
-| First Contentful Paint | 0,9 s | 0,2 s |
-| Largest Contentful Paint | 0,9 s | 0,2 s |
+| First Contentful Paint | 0,9 s | 0,3 s |
+| Largest Contentful Paint | 0,9 s | 0,3 s |
 | Total Blocking Time | 0 ms | 0 ms |
 | Cumulative Layout Shift | 0 | 0 |
 | Speed Index | 1,0 s | 0,4 s |
 | Navigation agentique | 2/2 | 2/2 |
 
-Conditions : Lighthouse 13.8.0, HeadlessChromium 158.0.8127.107, rapport du 16 décembre 2026 13:08 UTC+1, consultation d'une seule page. Il n'y a **aucune donnée de terrain** (« Aucune donnée » affiché par PSI) : ces valeurs sont des mesures de laboratoire, pas des statistiques de visiteurs réels. L'onglet mobile signale encore deux pistes d'optimisation non bloquantes (« Requêtes de blocage du rendu : 120 ms », « Mise en cache : 86 Kio ») malgré le score maximal.
+Conditions : Lighthouse 13.8.0, HeadlessChromium 158.0.8127.107, rapport final V4 relancé le 16 décembre 2026 à 14:04:52 UTC+1 après redéploiement du commit `2e92e69`, consultation d'une seule page. Il n'y a **aucune donnée de terrain** (« Aucune donnée » affiché par PSI) : ces valeurs sont des mesures de laboratoire, pas des statistiques de visiteurs réels. L'onglet mobile ne signale plus les « animations non composées » corrigées en V4 ; restent trois pistes non bloquantes et sans incidence directe sur le score : requêtes de blocage du rendu (130 ms), mise en cache (88 Kio) et taille de la feuille CSS (2 Kio). Le nombre d'audits réussis est passé de 22 à 23.
 
 ### Contrôles de publication
 
 - `https://aymeric698.github.io/cv/` → **HTTP 200**, redirection côté client vers `CV_SLAM.html`.
-- Dernier build Pages via API GitHub : `status: built`, `commit: 259e7e1…`, `error: null`.
+- Dernier build Pages via API GitHub : `status: built`, `commit: 2e92e69c04570c16e4da6a89c4c3901b8827a047`, `error: null`, mis à jour le 16/12/2026 à 13:04:03 UTC (14:04 local).
 - Ressources vérifiées en HTTP 200 : `assets/css/styles.css`, `assets/js/main.js`, `assets/img/favicon.svg`, `assets/img/og-image.jpg`, `assets/fonts/inter-latin.woff2`, `robots.txt`, `sitemap.xml`.
 
 ---
@@ -201,15 +201,15 @@ Conditions : Lighthouse 13.8.0, HeadlessChromium 158.0.8127.107, rapport du 16 d
 | C3 | Responsive & mise en page | 4 | 15 | 60 | Ruptures 700/1020 px, grilles, sticky, aucun débordement horizontal |
 | C4 | UX & accessibilité | 4 | 15 | 60 | Lighthouse accessibilité 100, contraste corrigé, focus, clavier, reduced-motion, cibles tactiles |
 | C5 | SEO minimum | 4 | 10 | 40 | Outiref Hn conforme, 9/10 étoiles, title/description/canonical/OG/robots/sitemap présents |
-| C6 | Performance | 3 | 10 | 30 | PSI 100/100 partout, JS minimal et polices locales ; deux suggestions d'optimisation restent en mobile |
-| C7 | Validation & corrections | 4 | 10 | 40 | W3C HTML 0, CSS faux positifs documentés, Outiref et PSI réellement exécutés, journal V1→V3 détaillé |
+| C6 | Performance | 3 | 10 | 30 | PSI 100/100/100/100 relancé en V4, 0 animation non composée, JS minimal et polices locales ; trois suggestions secondaires restent en mobile |
+| C7 | Validation & corrections | 4 | 10 | 40 | W3C HTML 0, CSS faux positifs documentés, Outiref et PSI réellement exécutés après publication, journal V1→V4 détaillé |
 | C8 | Publication Pages | 4 | 5 | 20 | Build `built`, URL publique 200, ressources 200, itérations après publication |
 | C9 | Auto-évaluation documentée | 4 | 5 | 20 | Résultats, analyse des causes, corrections et limites explicitées dans ce fichier |
 | C10 | Confidentialité | 4 | 5 | 20 | Aucun téléphone, e-mail ou adresse ; contact par le seul profil GitHub autorisé |
-| C11 | Qualité du dépôt | 4 | 5 | 20 | Arborescence claire, commits en français et poussés sans force, README et ignore cohérents |
+| C11 | Qualité du dépôt | 4 | 5 | 20 | Arborescence claire, 5 commits en français poussés sans force, README et ignore cohérents |
 | **Total** |  |  | **100** | **380** | **380 / 400 × 20 = 19,0 / 20 (estimation)** |
 
-**Estimation prudente : 18–19 / 20**, largement au-dessus de l'objectif ≥ 15/20. La réserve porte uniquement sur C1 (pas de métriques métier inventées) et C6 (deux audits PSI secondaires), et sur le fait que l'auto-évaluation ne remplace pas la notation du professeur.
+**Estimation prudente : 18–19 / 20**, largement au-dessus de l'objectif ≥ 15/20. La réserve porte uniquement sur C1 (pas de métriques métier inventées) et C6 (trois pistes d'optimisation PSI secondaires, sans incidence sur le score), et sur le fait que l'auto-évaluation ne remplace pas la notation du professeur.
 
 ### Grille du classeur `eval_notes_cv_modele.xlsx` (lecture directe)
 
@@ -237,16 +237,16 @@ Avec chaque indicateur mesurable marqué comme satisfait (1), la formule donne `
 - **Responsive — excellent.** Trois largeurs contrôlées, aucune rupture du document, décor purement décoratif hors flux.
 - **Accessibilité — excellent (100/100).** Le défaut réel de contraste trouvé par Lighthouse a été corrigé et remesuré. Reste à faire : un test avec lecteur d'écran réel (NVDA/VoiceOver), non réalisé ici.
 - **SEO — excellent.** Outiref confirme la structure Hn et la qualité du titre ; titre, métadonnées, canonical, robots et sitemap pointent vers l'URL publique définitive. Aucune promesse de classement n'est faite.
-- **Performance — très bon.** 100/100/100/100 sur PSI mobile et desktop, FCP/LCP ≤ 0,9 s sur réseau 4G lente émulé, TBT 0 ms, CLS 0. Les polices sont locales et le JavaScript progressif.
-- **Préservation de l'identité — excellente.** Feux de départ, damier, rouge `#E10600`, ambre `#FFB400`, n°42, typographies Titillium Web/Inter, télémétrie et tracé de circuit sont conservés et renforcés.
-- **Dépôt — bon.** Deux commits clairs poussés (`6e479dd`, `259e7e1`), plus celui de cette documentation ; snapshot de référence archivé hors Git ; aucun force-push, aucun secret.
+- **Performance — très bon.** 100/100/100/100 sur PSI mobile et desktop, FCP/LCP ≤ 0,9 s sur réseau 4G lente émulé, TBT 0 ms, CLS 0. Les polices sont locales, le JavaScript progressif et les animations désormais composables (aucun diagnostic négatif restant de ce côté).
+- **Préservation de l'identité — excellente.** Feux de départ, damier, rouge `#E10600`, ambre `#FFB400`, n°42, typographies Titillium Web/Inter, télémétrie et tracé de circuit sont conservés et renforcés par le paddock (laisse-passer, kerbs, fiches monoplace, jauges). Le HTML n'a pas bougé en V4.
+- **Dépôt — bon.** Sept commits clairs poussés (`6e479dd`, `259e7e1`, `bdc88b5`, `2661e12`, `c1988be`, `0176040`, `2e92e69`) ; snapshot de référence archivé hors Git ; aucun force-push, aucun secret.
 
 ### Limites et contrôles restants
 
 1. **Lecteur d'écran réel** (NVDA/VoiceOver) : non testé. Lighthouse 100, mais cela ne remplace pas une lecture humaine.
 2. **Données de terrain PageSpeed** : absentes, car l'URL n'a pas encore de trafic réel ; seules des mesures de laboratoire sont disponibles.
 3. **GTmetrix / variété d'appareils** : non exécutés ; iPad, Firefox mobile et mode sombre système restent à vérifier manuellement.
-4. **Validateurs** : le CSS Jigsaw signale 6 faux positifs liés à son profile obsolète ; W3C Nu, lui, est à 0 sur le HTML.
+4. **Validateurs** : le CSS Jigsaw signale 12 faux positifs liés à son profile obsolète ; W3C Nu, lui, est à 0 sur le HTML.
 5. **Meta keywords absente** : choix assumé, Outiref rappelant qu'elle n'a plus d'impact réel.
 6. **Nom de fichier `CV_SLAM.html`** :conservé malgré la remarque Outiref sur le tiret bas, car imposé par le sujet et compatible avec les liens existants.
 
@@ -262,4 +262,4 @@ Avec chaque indicateur mesurable marqué comme satisfait (1), la formule donne `
 
 ## Conclusion
 
-La version finale publiée est une page statique F1 complète, sans dépendance externe, qui conserve l'intégralité du contenu initial tout en satisfaisant les validations demandées : **W3C HTML 0 erreur**, **Outiref structure H1–H6 conforme (9/10 étoiles)**, **PageSpeed Insights 100/100/100/100 sur mobile et desktop**, **GitHub Pages opérationnel**, **AUTO_EVALUATION documentée**. L'estimation chiffrée est de **19/20 (fourchette prudente 18–19)** sur la grille `prompt.md`, et tous les indicateurs mesurables du classeur du professeur sont satisfaits. Objectif ≥ 15/20 atteint, sous réserve de la notation définitive du correcteur et des quelques contrôles humains listés ci-dessus.
+La version finale publiée est une page statique F1 complète, sans dépendance externe, qui conserve l'intégralité du contenu initial tout en satisfaisant les validations demandées : **W3C HTML 0 erreur**, **Outiref structure H1–H6 conforme (9/10 étoiles)**, **PageSpeed Insights 100/100/100/100 sur mobile et desktop, mesuré à nouveau après l'évolution V4**, **GitHub Pages opérationnel sur le commit `2e92e69`**, **AUTO_EVALUATION documentée**. L'évolution « Le paddock de ma carrière » a été réalisée uniquement en CSS, sans modifier une seule ligne du HTML : identité renforcée, animations composables, responsive et accessibilité conservés. L'estimation chiffrée reste de **19/20 (fourchette prudente 18–19)** sur la grille `prompt.md`, et tous les indicateurs mesurables du classeur du professeur sont satisfaits. Objectif ≥ 15/20 atteint, sous réserve de la notation définitive du correcteur et des quelques contrôles humains listés ci-dessus.

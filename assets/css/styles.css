@@ -1296,3 +1296,53 @@ footer .footer__brand-mark {
 }
 
 
+
+/* 18b. Complements garage (ajouts seuls, n'altere aucune regle existante) */
+.f1-part--frontwing {
+  bottom: 22vh;
+  left: clamp(-30px, 2vw, 30px);
+  width: clamp(160px, 22vw, 320px);
+  opacity: 0.12;
+  transform: rotate(-4deg);
+}
+.f1-part--wheelgun {
+  bottom: 26vh;
+  right: clamp(-10px, 3vw, 50px);
+  width: clamp(90px, 9vw, 150px);
+  opacity: 0.13;
+  transform: rotate(10deg);
+}
+.f1-part--telemetry {
+  top: 56vh;
+  left: clamp(10px, 6vw, 120px);
+  width: clamp(120px, 14vw, 210px);
+  opacity: 0.11;
+}
+.f1-part--wheel { animation: f1-float-wheel 14s ease-in-out infinite; }
+.f1-part--tire { animation: f1-float-tire 16s ease-in-out infinite reverse; }
+.f1-part--telemetry { animation: f1-float-telemetry 12s ease-in-out infinite; }
+.f1-part--telemetry path:first-of-type { animation: f1-pulse 4.5s ease-in-out infinite; }
+@keyframes f1-float-wheel {
+  0%, 100% { transform: translateY(0) rotate(-12deg); }
+  50% { transform: translateY(-8px) rotate(-12deg); }
+}
+@keyframes f1-float-tire {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes f1-float-telemetry {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes f1-pulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+
+@media (max-width: 699px) {
+  .f1-part--frontwing,
+  .f1-part--wheelgun,
+  .f1-part--telemetry { display: none; }
+}
+@media (min-width: 700px) and (max-width: 1019px) {
+  .f1-part--wheelgun,
+  .f1-part--telemetry { display: none; }
+  .f1-part--frontwing { width: 220px; opacity: 0.1; }
+}

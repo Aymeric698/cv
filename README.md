@@ -4,6 +4,8 @@ CV web statique, responsive, accessible et léger, publié sur **GitHub Pages**.
 
 > 🎨 Thème « Course automobile » : fond noir, rouge F1 (`#E10600`), ambre
 > (`#FFB400`), feux de départ qui s'éteignent, damier de piste, numéro 42.
+> Évolution « Le paddock de ma carrière » : laissez-passer de stand, timing
+> tower, fiches monoplace, pit lane et animations composables (CSS uniquement).
 
 🌐 **URL publique :** <https://aymeric698.github.io/cv/>
 
@@ -50,6 +52,7 @@ CV web statique, responsive, accessible et léger, publié sur **GitHub Pages**.
 - **Section active surlignée** dans le sommaire pendant le défilement (`aria-current="location"`).
 - **Bouton « Imprimer / PDF »** avec feuille de style d'impression dédiée (fond blanc, texte noir, sauts de page contrôlés).
 - **Navigation clavier complète** + lien d'évitement + anneau de focus visible.
+- **Identité paddock** : kerb de secteur, témoin de statut, jauges de tableau de bord et fiches techniques au survol.
 - **Respect de `prefers-reduced-motion`** (animations désactivées si l'utilisateur le demande).
 
 ## 🚀 Publication sur GitHub Pages

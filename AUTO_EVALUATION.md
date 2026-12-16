@@ -15,6 +15,7 @@
 | **V1** | avant publication | 21/10/2026 | CV mono-fichier, contenu masqué derrière un `<details class="gate">`, 6 erreurs W3C. Mesures historiques conservées en section A. |
 | **V2** | `6e479dd` | 16/12/2026 (publié) | Première publication GitHub Pages : fichiers séparés, portillon supprimé, SEO et accessibilité corrigés. Snapshot archivé dans `_archive/v2_before_refonte/` (ignoré par Git). |
 | **V3 — refonte finale** | `259e7e1` | 16/12/2026 | Refonte F1 complète conservant 100 % du contenu : décor circuit/carbone/feux, composants en cartes, responsive, accessibilité et validations renforcées. C'est la version analysée en sections C et D. |
+| **V4 — paddock** | `2661e12`, `c1988be`, `0176040` | 16/12/2026 | Évolution esthétique « Le paddock de ma carrière » : laissez-passer de stand, timing tower, fiches monoplace, pit lane, jauges de tableau de bord et animations composables. **Aucune ligne du HTML modifiée** (hash `b1b16755…` identique à V3). |
 
 ---
 
@@ -113,6 +114,16 @@ Polices auto-hébergées en `woff2` (82 Ko au total), `font-display: swap`, JS u
 - **Contenu** : contrôle automatisé de présence de tous les éléments de `CV.md`, sans invention. Suppression d'éléments qui n'existaient pas dans la source (`42152`, `addressRegion: Loire`, `Mobilité`, pourcentages annoncés dans les `aria-label`) et retour au libellé exact « En acquisition ». Aucun `tel:`, aucun `mailto:`, aucune adresse postale.
 - **JS** : `assets/js/main.js` (2 106 octets) relu et conservé : scrollspy, bouton d'impression, reveals désactivés si `prefers-reduced-motion`.
 - **Itérations** : commit `259e7e1` poussé sur `main` sans force-push, puis vérification du build GitHub Pages et des ressources en ligne.
+
+### B.11 — Évolution V4 : « Le paddock de ma carrière » (16 décembre 2026)
+
+**Objectif :** faire évoluer l'identité graphique sans refonte ni perte de structure. Le fichier `CV_SLAM.html` n'a **pas été modifié** : son hash Git reste `b1b16755debbbbe45623085914ed3e28438ef961`, identique à celui de V3. Toutes les améliorations sont dans `assets/css/styles.css` uniquement.
+
+- **Étape 1 — ambiance GP** (`2661e12`) : mur de stands et kerb en fond, tracé de circuit animé, feux et télémétrie renforcés, boutons avec effet de passage en piste ; sidebar façon laissez-passer de paddock et sommaire avec repère de secteur ; séparateurs de sections en kerb.
+- **Étape 2 — fiches monoplace** (`c1988be`) : cartes avec coin technique et ligne de diagnostic au survol, barres de compétences enfin reliées à leur valeur réelle (`--level`), compteurs de langues gradués, chronologie façon pit lane, témoins lumineux et plaque de numéro dans le pied de page.
+- **Étape 3 — animations composables** (`0176040`) : les feux et le tracé utilisent désormais `opacity`/`transform` au lieu d'animer `box-shadow`/`background`/`stroke-dashoffset`. Le comportement `prefers-reduced-motion` reste respecté et l'impression masque les décorations.
+- **Contrôles après chaque étape** : 21/21 marqueurs de contenu présents, `h1`=1, `h2`=6, `h3`=13, `section`=6, aucun `tel:`/`mailto:`, 0 erreur console, aucun débordement horizontal mesuré à 360, 768, 985 et 1280 px, scrollspy et focus toujours actifs.
+- **Push** : trois commits successifs poussés sans force-push ; deux resets réseau temporaires retentés avec succès, historique préservé.
 
 ---
 

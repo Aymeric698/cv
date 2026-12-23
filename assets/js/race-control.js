@@ -83,7 +83,7 @@
       li.className = "rc-badge" + (on ? " is-unlocked" : "");
       li.innerHTML = '<span class="rc-badge__icon" aria-hidden="true">' + b.icon + '</span>' +
         '<span class="rc-badge__body"><span class="rc-badge__name">' + b.name + '</span>' +
-        '<span class="rc-badge__desc">' + b.desc + (on ? " (débloqu?)" : " (verrouill?)") + '</span></span>';
+        '<span class="rc-badge__desc">' + b.desc + (on ? " (débloquée)" : " (verrouillée)") + '</span></span>';
       badgeList.appendChild(li);
     });
     if (badgesEl) { badgesEl.textContent = String(count) + "/" + String(badges.length); }
@@ -94,7 +94,7 @@
       if (!unlocked[b.id] && b.test()) {
         unlocked[b.id] = true;
         renderBadges();
-        celebrate("Badge débloqu? : " + b.name + ".");
+        celebrate("Badge débloqué : " + b.name + ".");
         updateRecap();
       }
     });
@@ -239,7 +239,7 @@
       btn.className = "rc-map-link";
       btn.dataset.target = s.id;
       btn.textContent = s.label;
-      btn.setAttribute("aria-label", "Aller ? la section " + s.label);
+      btn.setAttribute("aria-label", "Aller à la section " + s.label);
       btn.addEventListener("click", function () { goToSection(s.id); });
       mapLinks.appendChild(btn);
     });
@@ -250,7 +250,7 @@
     if (dot) {
       dot.setAttribute("tabindex", "0");
       dot.setAttribute("role", "button");
-      dot.setAttribute("aria-label", "Aller ? la section " + s.label);
+      dot.setAttribute("aria-label", "Aller à la section " + s.label);
       dot.addEventListener("click", function () { goToSection(s.id); });
       dot.addEventListener("keydown", function (e) {
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goToSection(s.id); }

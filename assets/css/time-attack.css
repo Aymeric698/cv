@@ -1,0 +1,151 @@
+
+/* time-attack.css - Mini-jeu F1 et embellissements du suivi de circuit (ajouts isoles) */
+
+/* ---------- Bouton de lancement ---------- */
+.ta-launch {
+  position: fixed;
+  left: 1rem;
+  bottom: 4.1rem;
+  z-index: 43;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 0.9rem;
+  font-family: "Titillium Web", system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #111;
+  background: #e10600;
+  border: 1px solid #ff5b52;
+  border-radius: 6px;
+  box-shadow: 0 10px 24px rgba(225,6,0,0.22);
+  cursor: pointer;
+}
+.ta-launch:hover, .ta-launch:focus-visible { background: #ff2a22; color: #fff; }
+.ta-launch__flag { font-size: 0.8rem; letter-spacing: 0; }
+
+/* ---------- Modale ---------- */
+.ta-modal[hidden] { display: none !important; }
+.ta-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(5,6,9,0.82);
+  backdrop-filter: blur(3px);
+}
+.ta-modal__panel {
+  width: min(760px, 100%);
+  max-height: 94vh;
+  overflow: auto;
+  padding: 1rem;
+  background: #101116;
+  border: 1px solid rgba(255,255,255,0.14);
+  border-top: 4px solid #e10600;
+  border-radius: 10px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+  color: #f3f4f2;
+}
+.ta-modal__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 0.85rem; }
+.ta-modal__title { margin: 0; font-family: "Titillium Web", system-ui, sans-serif; font-size: 1.15rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; }
+.ta-modal__sub { margin: 0.25rem 0 0; font-size: 0.74rem; color: #a8adb3; line-height: 1.4; }
+.ta-close {
+  flex: 0 0 auto; padding: 0.5rem 0.75rem;
+  font: inherit; font-size: 0.72rem; font-weight: 700;
+  color: #d7d8d2; background: transparent; border: 1px solid rgba(255,255,255,0.2); border-radius: 4px; cursor: pointer;
+}
+.ta-close:hover, .ta-close:focus-visible { color: #ffb400; border-color: #ffb400; }
+
+.ta-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #0b0d10;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.ta-canvas { display: block; width: 100%; height: 100%; }
+
+.ta-hud {
+  position: absolute; top: 0; left: 0; right: 0;
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1rem;
+  padding: 0.6rem 0.75rem;
+  font-family: "Titillium Web", system-ui, sans-serif;
+  background: linear-gradient(180deg, rgba(6,7,9,0.8), rgba(6,7,9,0));
+  pointer-events: none;
+}
+.ta-hud__item { display: flex; flex-direction: column; line-height: 1.1; }
+.ta-hud__label { font-size: 0.55rem; letter-spacing: 0.12em; text-transform: uppercase; color: #9ba0a6; }
+.ta-hud__value { font-size: 0.95rem; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
+.ta-hud__value--accent { color: #ffb400; }
+
+.ta-screens { position: absolute; inset: 0; display: grid; place-items: center; padding: 1rem; }
+.ta-screen { display: none; width: min(420px, 100%); padding: 1.1rem; background: rgba(12,13,17,0.94); border: 1px solid rgba(255,255,255,0.14); border-radius: 8px; text-align: center; }
+.ta-screen.is-active { display: block; }
+.ta-screen__title { margin: 0 0 0.5rem; font-family: "Titillium Web", system-ui, sans-serif; font-size: 1rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #ffb400; }
+.ta-screen__text { margin: 0 0 0.8rem; font-size: 0.76rem; line-height: 1.55; color: #d7d8d2; }
+.ta-screen__stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; margin: 0.6rem 0 0.9rem; }
+.ta-screen__stat { padding: 0.55rem; background: #17181d; border-radius: 4px; }
+.ta-screen__stat b { display: block; font-size: 1rem; color: #fff; font-variant-numeric: tabular-nums; }
+.ta-screen__stat span { display: block; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9ba0a6; }
+
+.ta-btn {
+  padding: 0.6rem 0.9rem;
+  font-family: "Titillium Web", system-ui, sans-serif;
+  font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+  color: #111; background: #ffb400; border: 1px solid #ffb400; border-radius: 4px; cursor: pointer;
+}
+.ta-btn:hover, .ta-btn:focus-visible { background: #ffc340; }
+.ta-btn--ghost { color: #d7d8d2; background: transparent; border-color: rgba(255,255,255,0.2); }
+.ta-btn--ghost:hover, .ta-btn--ghost:focus-visible { color: #ffb400; border-color: #ffb400; background: transparent; }
+.ta-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 0.2rem; }
+
+.ta-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; margin-top: 0.8rem; }
+.ta-keys { font-size: 0.7rem; color: #a8adb3; line-height: 1.4; }
+.ta-keys kbd { display: inline-block; min-width: 1.4em; padding: 0.1em 0.35em; margin: 0 0.1em; font: inherit; font-size: 0.7rem; color: #f3f4f2; background: #1c1e23; border: 1px solid #3a3d42; border-radius: 3px; }
+.ta-pad { display: grid; grid-template-columns: repeat(3, 44px); grid-template-rows: repeat(2, 44px); gap: 4px; }
+.ta-pad button {
+  display: grid; place-items: center;
+  font: inherit; font-size: 1rem; font-weight: 800; color: #f3f4f2;
+  background: #1a1c21; border: 1px solid rgba(255,255,255,0.16); border-radius: 5px;
+  touch-action: none; user-select: none; cursor: pointer;
+}
+.ta-pad button[data-key="up"] { grid-column: 2; grid-row: 1; }
+.ta-pad button[data-key="left"] { grid-column: 1; grid-row: 2; }
+.ta-pad button[data-key="down"] { grid-column: 2; grid-row: 2; }
+.ta-pad button[data-key="right"] { grid-column: 3; grid-row: 2; }
+.ta-pad button.is-pressed { background: #e10600; border-color: #ff5b52; }
+
+.ta-live { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+@media (max-width: 699px) {
+  .ta-launch { left: 0.65rem; bottom: 3.8rem; padding: 0.55rem 0.7rem; font-size: 0.64rem; }
+  .ta-modal { padding: 0.5rem; }
+  .ta-modal__panel { padding: 0.75rem; }
+  .ta-stage { aspect-ratio: 4 / 3; }
+  .ta-hud { padding: 0.45rem 0.55rem; }
+  .ta-hud__value { font-size: 0.8rem; }
+  .ta-pad button { width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ta-launch, .ta-close, .ta-btn, .ta-pad button { transition: none !important; }
+}
+@media print { .ta-launch, .ta-modal { display: none !important; } }
+
+/* ---------- Suivi de circuit enrichi (ajouts uniquement) ---------- */
+.gp-progress__halo { fill: none; stroke: rgba(255,180,0,0.22); stroke-width: 11; transition: opacity 0.2s ease; }
+.gp-progress__cp { fill: #15161a; stroke: #6d7178; stroke-width: 1.5; transition: fill 0.25s ease, stroke 0.25s ease; }
+.gp-progress__cp.is-done { fill: #ffb400; stroke: #ffb400; }
+.gp-progress__marker { transition: cx 0.22s linear, cy 0.22s linear; }
+.gp-progress__label { display: flex; align-items: center; justify-content: center; gap: 0.4rem; font-weight: 700; color: #b9bec4; }
+.gp-progress__step { display: inline-block; min-width: 0.9em; padding: 0.05em 0.25em; border-radius: 2px; background: #23252b; color: #8d9298; font-size: 0.55rem; }
+.gp-progress.is-step .gp-progress__step { background: #ffb400; color: #111; }
+.gp-progress.is-step { box-shadow: 0 0 0 2px rgba(255,180,0,0.3), 0 8px 24px rgba(0,0,0,0.35); }
+@media (max-width: 699px) {
+  .gp-progress__label { font-size: 0.56rem; }
+}

@@ -110,7 +110,7 @@
   cursor: pointer; text-decoration: none;
 }
 .rc-map-link:hover, .rc-map-link:focus-visible { color: #ffb400; border-color: #ffb400; }
-.rc-map-link.is-visited::before { content: "? "; color: #6dff8a; }
+.rc-map-link.is-visited::before { content: "\2713 "; color: #6dff8a; }
 
 .rc-map__stop:focus-visible, .rc-map-link:focus-visible, .rc-toggle:focus-visible, .rc-close:focus-visible, .rc-btn:focus-visible, .rc-pit-step:focus-visible {
   outline: 2px solid #ffb400;

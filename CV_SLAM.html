@@ -37,6 +37,7 @@
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/grand-prix.css">
   <link rel="stylesheet" href="assets/css/race-control.css">
+  <link rel="stylesheet" href="assets/css/time-attack.css">
 
   <script type="application/ld+json">
   {
@@ -233,9 +234,6 @@
         <span class="hero__eyebrow-tag">CFAI LDA Saint-Étienne</span>
       </p>
 
-      <div class="lights" aria-hidden="true">
-        <span></span><span></span><span></span><span></span><span></span>
-      </div>
 
       <p class="hero__start" aria-hidden="true">Départ</p>
 
@@ -636,8 +634,9 @@
 
   <!-- Ajout GP (complementaire) : circuit de progression + feux + ligne d'arrivee + easter egg -->
   <div class="gp-progress" role="group" aria-label="Progression du parcours">
-    <div class="gp-progress__head"><span>Tour</span><span class="gp-progress__pct">0 %</span></div>
+    <div class="gp-progress__head"><span>Tour <span class="gp-progress__step">S1</span></span><span class="gp-progress__pct">0 %</span></div>
     <svg class="gp-progress__svg" viewBox="0 0 120 80" aria-hidden="true" focusable="false">
+      <path class="gp-progress__halo" d="M18 58 C10 52, 10 36, 22 28 C34 20, 50 30, 58 24 C68 16, 64 8, 78 10 C92 12, 102 24, 96 36 C90 48, 76 44, 70 52 C62 62, 46 68, 34 64"/>
       <path class="gp-progress__track-bg" d="M18 58 C10 52, 10 36, 22 28 C34 20, 50 30, 58 24 C68 16, 64 8, 78 10 C92 12, 102 24, 96 36 C90 48, 76 44, 70 52 C62 62, 46 68, 34 64"/>
       <path class="gp-progress__track-fill" d="M18 58 C10 52, 10 36, 22 28 C34 20, 50 30, 58 24 C68 16, 64 8, 78 10 C92 12, 102 24, 96 36 C90 48, 76 44, 70 52 C62 62, 46 68, 34 64"/>
       <circle class="gp-progress__start" cx="18" cy="58" r="2.5"/>
@@ -689,7 +688,7 @@
       <div class="rc-card">
         <h3 class="rc-card__title">Mini-carte du circuit</h3>
         <div class="rc-map-wrap">
-          <svg class="rc-map" viewBox="0 0 320 170" role="img" aria-label="Carte du circuit : 6 sections du CV ? visiter">
+          <svg class="rc-map" viewBox="0 0 320 170" role="img" aria-label="Carte du circuit : 6 sections du CV à visiter">
             <path class="rc-map__track" d="M30 120 C20 95, 35 55, 75 45 C110 35, 130 70, 160 58 C195 44, 190 20, 235 28 C285 38, 295 80, 265 105 C235 130, 200 110, 165 122 C125 136, 75 145, 45 132 Z"/>
             <path class="rc-map__track-progress" id="rc-track-progress" d="M30 120 C20 95, 35 55, 75 45 C110 35, 130 70, 160 58 C195 44, 190 20, 235 28 C285 38, 295 80, 265 105 C235 130, 200 110, 165 122 C125 136, 75 145, 45 132 Z"/>
             <circle class="rc-map__stop" id="rc-stop-profil" cx="30" cy="120" r="7"></circle>
@@ -706,7 +705,7 @@
             <text class="rc-map__label" x="69" y="136">P6</text>
             <circle class="rc-map__car" id="rc-map-car" cx="30" cy="120" r="4"></circle>
           </svg>
-          <nav class="rc-map-links" id="rc-map-links" aria-label="Acc?s rapide aux sections"></nav>
+          <nav class="rc-map-links" id="rc-map-links" aria-label="Accès rapide aux sections"></nav>
         </div>
       </div>
 
@@ -741,8 +740,81 @@
     </div>
   </section>
 
+  <!-- Mini-jeu F1 Time Attack (facultatif, isole) -->
+  <button type="button" class="ta-launch" id="ta-launch" aria-haspopup="dialog" aria-controls="ta-modal">
+    <span class="ta-launch__flag" aria-hidden="true">&#9873;</span>
+    Mini-jeu F1
+  </button>
+
+  <div class="ta-modal" id="ta-modal" hidden role="dialog" aria-modal="true" aria-labelledby="ta-title" aria-describedby="ta-desc">
+    <div class="ta-modal__panel">
+      <div class="ta-modal__head">
+        <div>
+          <h2 class="ta-modal__title" id="ta-title">F1 Time Attack</h2>
+          <p class="ta-modal__sub" id="ta-desc">Un tour de circuit chronométré. Facultatif : le CV reste consultable sans jouer.</p>
+        </div>
+        <button type="button" class="ta-close" id="ta-close" aria-label="Fermer le mini-jeu">Fermer</button>
+      </div>
+
+      <div class="ta-stage">
+        <canvas class="ta-canvas" id="ta-canvas" width="640" height="400" role="img" aria-label="Circuit de Formule 1 en vue de dessus : une monoplace rouge à piloter entre les cônes"></canvas>
+        <div class="ta-hud">
+          <span class="ta-hud__item"><span class="ta-hud__label">Temps</span><span class="ta-hud__value" id="ta-time">0.000</span></span>
+          <span class="ta-hud__item"><span class="ta-hud__label">Points</span><span class="ta-hud__value" id="ta-cp">1/8</span></span>
+          <span class="ta-hud__item"><span class="ta-hud__label">Pénalité</span><span class="ta-hud__value" id="ta-pen">0</span></span>
+          <span class="ta-hud__item"><span class="ta-hud__label">Record</span><span class="ta-hud__value ta-hud__value--accent" id="ta-best">—</span></span>
+        </div>
+        <div class="ta-screens">
+          <div class="ta-screen is-active" id="ta-screen-start">
+            <p class="ta-screen__title">Prêt à prendre la piste ?</p>
+            <p class="ta-screen__text">Un seul tour : passez les 8 points de contrôle dans l'ordre et évitez les cônes. Chaque cône coûte 1 seconde. Restez sur la piste pour garder la vitesse.</p>
+            <div class="ta-screen__stats">
+              <div class="ta-screen__stat"><b id="ta-start-best">—</b><span>Meilleur temps</span></div>
+              <div class="ta-screen__stat"><b>8</b><span>Points de contrôle</span></div>
+            </div>
+            <div class="ta-actions"><button type="button" class="ta-btn" id="ta-start">Démarrer</button></div>
+          </div>
+          <div class="ta-screen" id="ta-screen-pause">
+            <p class="ta-screen__title">En pause</p>
+            <p class="ta-screen__text">La course est suspendue. Reprenez quand vous voulez.</p>
+            <div class="ta-actions">
+              <button type="button" class="ta-btn" id="ta-resume">Reprendre</button>
+              <button type="button" class="ta-btn ta-btn--ghost" id="ta-restart">Recommencer</button>
+              <button type="button" class="ta-btn ta-btn--ghost" id="ta-close-pause">Fermer</button>
+            </div>
+          </div>
+          <div class="ta-screen" id="ta-screen-result">
+            <p class="ta-screen__title">Course terminée</p>
+            <p class="ta-screen__text" id="ta-result-note">Record à battre.</p>
+            <div class="ta-screen__stats">
+              <div class="ta-screen__stat"><b id="ta-result-time">0.000</b><span>Votre temps</span></div>
+              <div class="ta-screen__stat"><b id="ta-result-best">—</b><span>Record local</span></div>
+            </div>
+            <div class="ta-actions">
+              <button type="button" class="ta-btn" id="ta-again">Rejouer</button>
+              <button type="button" class="ta-btn ta-btn--ghost" id="ta-close-result">Retour au CV</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ta-controls">
+        <p class="ta-keys"><strong>Orientation :</strong> <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> ou <kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>. <strong>Pause :</strong> <kbd>Échap</kbd>. Sur mobile, utilisez les flèches ci-dessous.</p>
+        <button type="button" class="ta-btn ta-btn--ghost" id="ta-pause">Pause</button>
+        <div class="ta-pad" role="group" aria-label="Commandes tactiles">
+          <button type="button" data-key="up" aria-label="Avancer">↑</button>
+          <button type="button" data-key="left" aria-label="Tourner à gauche">←</button>
+          <button type="button" data-key="down" aria-label="Freiner / reculer">↓</button>
+          <button type="button" data-key="right" aria-label="Tourner à droite">→</button>
+        </div>
+      </div>
+      <p class="ta-live" id="ta-live" aria-live="polite" aria-atomic="true"></p>
+    </div>
+  </div>
+
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/grand-prix.js" defer></script>
   <script src="assets/js/race-control.js" defer></script>
+  <script src="assets/js/time-attack.js" defer></script>
 </body>
 </html>

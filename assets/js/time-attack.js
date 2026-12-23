@@ -228,6 +228,7 @@
   var cpIndex = 1;
   var elapsed = 0;
   var penalties = 0;
+  var raceStart = 0;
   var lastFrame = 0;
   var countdownEnd = 0;
   var rafId = 0;
@@ -422,7 +423,7 @@
         finishRace();
         return;
       }
-      say("Point de contrôle " + (cpIndex - 1) + " sur " + CP_COUNT + ".";
+      say("Point de contrôle " + (cpIndex - 1) + " sur " + CP_COUNT + ".");
     }
   }
 
@@ -434,10 +435,13 @@
     if (state === "countdown") {
       if (now >= countdownEnd) {
         state = "playing";
+        raceStart = now;
+        elapsed = 0;
         say("Feu vert ! Chronomètre lancé.");
       }
     } else {
-      elapsed += (dt * 16.6667);
+      // Chrono horloge : exact meme si les images sont limitees.
+      elapsed = Math.max(0, now - raceStart);
       step(dt);
     }
     updateHud();
@@ -461,6 +465,7 @@
     car.speed = 0;
     cpIndex = 1;
     elapsed = 0;
+    raceStart = 0;
     penalties = 0;
     flash = 0;
     for (var i = 0; i < obstacles.length; i += 1) { obstacles[i].cool = 0; }
@@ -476,6 +481,7 @@
     countdownEnd = performance.now() + (reduce ? 350 : 3000);
     say("Feux de départ : la course commence.");
     startLoop();
+    if (pauseBtn) { pauseBtn.focus(); }
   }
 
   function finishRace() {
@@ -514,8 +520,10 @@
     if (state !== "paused") { return; }
     showScreen(null);
     state = "playing";
+    raceStart = performance.now() - elapsed;
     say("Course reprise.");
     startLoop();
+    if (pauseBtn) { pauseBtn.focus(); }
   }
 
   /* ---------- Ouverture / fermeture de la modale ---------- */
@@ -547,7 +555,7 @@
     focusBefore = document.activeElement;
     modal.hidden = false;
     blockBackground(true);
-    document.body.style.overflow = "hidden";
+    // Volontairement aucun verrou du scroll : la position du CV est préservée à l'identique.
     showScreen("start");
     updateHud();
     state = "start";
@@ -561,7 +569,6 @@
     window.cancelAnimationFrame(rafId);
     state = "start";
     modal.hidden = true;
-    document.body.style.overflow = "";
     blockBackground(false);
     if (focusBefore && typeof focusBefore.focus === "function") { focusBefore.focus(); }
     say("Mini-jeu fermé. Vous êtes de retour sur le CV.");

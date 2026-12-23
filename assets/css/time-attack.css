@@ -16,14 +16,14 @@
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #111;
-  background: #e10600;
-  border: 1px solid #ff5b52;
+  color: #fff;
+  background: #b80000;
+  border: 1px solid #ff6a61;
   border-radius: 6px;
   box-shadow: 0 10px 24px rgba(225,6,0,0.22);
   cursor: pointer;
 }
-.ta-launch:hover, .ta-launch:focus-visible { background: #ff2a22; color: #fff; }
+.ta-launch:hover, .ta-launch:focus-visible { background: #d10600; color: #fff; }
 .ta-launch__flag { font-size: 0.8rem; letter-spacing: 0; }
 
 /* ---------- Modale ---------- */
@@ -59,6 +59,10 @@
   color: #d7d8d2; background: transparent; border: 1px solid rgba(255,255,255,0.2); border-radius: 4px; cursor: pointer;
 }
 .ta-close:hover, .ta-close:focus-visible { color: #ffb400; border-color: #ffb400; }
+.ta-launch:focus-visible, .ta-close:focus-visible, .ta-btn:focus-visible, .ta-pad button:focus-visible {
+  outline: 2px solid #ffb400;
+  outline-offset: 2px;
+}
 
 .ta-stage {
   position: relative;

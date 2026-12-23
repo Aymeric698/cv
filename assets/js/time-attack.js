@@ -439,8 +439,9 @@
         elapsed = 0;
         say("Feu vert ! Chronomètre lancé.");
       }
+      // Compte a rebours : rendu seul, pas de physique.
     } else {
-      // Chrono horloge : exact meme si les images sont limitees.
+      // Chrono horloge : exact même si les images sont limitées.
       elapsed = Math.max(0, now - raceStart);
       step(dt);
     }
@@ -568,6 +569,8 @@
     if (state === "playing" || state === "countdown") { pauseRace(); return; }
     window.cancelAnimationFrame(rafId);
     state = "start";
+    for (var k in keys) { keys[k] = false; }
+    padButtons.forEach(function (b) { b.classList.remove("is-pressed"); });
     modal.hidden = true;
     blockBackground(false);
     if (focusBefore && typeof focusBefore.focus === "function") { focusBefore.focus(); }
